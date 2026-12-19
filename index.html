@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Petualangan Menjelajahi Kerajaan Teladan Rasul - PAI Kelas 4 SD</title>
+    <!-- Meta Tag untuk pratinjau link GitHub Pages saat dibagikan ke WhatsApp / Classroom -->
+    <meta name="description" content="Game Edukasi Interaktif PAI Kelas 4 SD: Misi Mengenal Sifat Wajib, Mustahil, dan Jaiz bagi Rasul.">
+    <meta property="og:title" content="Petualangan Menjelajahi Kerajaan Teladan Rasul">
+    <meta property="og:description" content="Game Edukasi Interaktif PAI Kelas 4 SD - Kurikulum Merdeka">
+    <meta property="og:image" content="./1.jpg">
+    <!-- Ikon Favicon SVG agar tampilan tab browser lebih menarik -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+    <!-- Tailwind CSS untuk tata letak responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk efek suara dan musik latar interaktif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Fredoka (kartun ramah anak) & Nunito (mudah dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           GAYA KUSTOM KERAJAAN TELADAN RASUL (3D CARTOON AESTHETIC)
+           Warna Utama: Hijau Emerald, Biru Langit, Emas, dan Putih
+           ========================================================= */
+        :root {
+            --emerald-dark: #047857;
+            --emerald-main: #10b981;
+            --sky-main: #0ea5e9;
+            --gold-main: #f59e0b;
+            --gold-light: #fef08a;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 45%, #d1fae5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Efek tombol 3D kartun yang empuk dan mudah disentuh anak */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            border-bottom-width: 5px;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        .btn-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            border-color: #065f46;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(5, 150, 105, 0.35);
+        }
+        .btn-gold {
+            background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+            border-color: #92400e;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.35);
+        }
+        .btn-sky {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            border-color: #075985;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
+        }
+        .btn-white {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border-color: #cbd5e1;
+            color: #0f172a;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Kartu bergaya 3D lembut */
+        .card-3d {
+            background: rgba(255, 255, 255, 0.96);
+            border: 3px solid #ffffff;
+            box-shadow: 0 14px 30px rgba(4, 120, 87, 0.16), 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Animasi mengambang untuk karakter, pin peta, dan awan */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8), 0 8px 18px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0), 0 8px 18px rgba(0,0,0,0.3); }
+        }
+        .pin-active {
+            animation: pulseGlow 1.8s infinite, floatSlow 2.6s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Wadah Peta Petualangan agar pin selalu presisi dengan gambar 1.jpg */
+        .map-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 5px solid #ffffff;
+            box-shadow: 0 18px 40px rgba(2, 132, 199, 0.35);
+            background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 55%, #0284c7 100%);
+        }
+
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            transition: transform 0.2s ease;
+        }
+        .map-pin:hover {
+            transform: translate(-50%, -56%) scale(1.08);
+            z-index: 30;
+        }
+
+        /* Elemen Drag and Drop / Tap-to-Match */
+        .match-item {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .match-item.selected {
+            ring: 4px solid #f59e0b;
+            transform: scale(1.04);
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+        }
+        .match-item.matched {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            opacity: 0.92;
+        }
+        .drop-zone.drag-over {
+            background-color: #e0f2fe !important;
+            border-color: #0284c7 !important;
+            transform: scale(1.03);
+        }
+
+        /* Konfeti Perayaan */
+        .confetti-piece {
+            position: fixed;
+            width: 11px;
+            height: 11px;
+            top: -15px;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #e0f2fe; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 999px; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- =========================================================
+         TOP BAR NAVIGASI (SELALU TAMPIL)
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-emerald-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Logo & Judul -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="App.goHomeConfirm()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white shadow-md border-2 border-amber-300 text-xl">
+                    🏰
+                </div>
+                <div class="leading-tight">
+                    <div class="font-display font-bold text-emerald-800 text-sm sm:text-base md:text-lg">Kerajaan Teladan Rasul</div>
+                    <div class="text-[11px] sm:text-xs text-sky-700 font-semibold">PAI Kelas 4 SD • Kurikulum Merdeka</div>
+                </div>
+            </div>
+
+            <!-- Info Pemain & Kontrol Audio / Guru -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Badge Siswa (muncul saat sudah login) -->
+                <div id="topbar-player" class="hidden md:flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                    <span class="text-base">🧭</span>
+                    <span id="topbar-name" class="font-bold text-emerald-900 text-xs"></span>
+                    <span id="topbar-class" class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                    <span class="text-amber-500 font-extrabold text-xs flex items-center gap-0.5">
+                        ⭐ <span id="topbar-stars">0</span>
+                    </span>
+                </div>
+
+                <!-- Tombol Musik & Efek Suara -->
+                <button id="btn-audio-toggle" onclick="SoundFX.toggleAudio()" title="Musik & Efek Suara"
+                    class="btn-3d btn-white px-2.5 sm:px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1">
+                    <span id="audio-icon">🔊</span>
+                    <span class="hidden sm:inline text-xs">Suara</span>
+                </button>
+
+                <!-- Tombol Dashboard Guru -->
+                <button onclick="TeacherUI.openLogin()" title="Dashboard Guru"
+                    class="btn-3d btn-sky px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1">
+                    <span>👩‍🏫</span>
+                    <span class="hidden sm:inline">Guru</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTAINER UTAMA APLIKASI
+         ========================================================= -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 pb-16">
+
+        <!-- =====================================================
+             1. HALAMAN IDENTITAS PEMAIN (WELCOME SCREEN)
+             ===================================================== -->
+        <section id="screen-welcome" class="animate-pop">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mt-2">
+                <!-- Kolom Kiri: Visual Hero & Cerita Kerajaan -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-900 px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm shadow-sm">
+                        <span>✨</span> Game Edukasi Interaktif PAI Kelas 4 SD
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-emerald-900 leading-tight drop-shadow-sm">
+                        PETUALANGAN MENJELAJAHI <span class="text-amber-600">KERAJAAN TELADAN RASUL</span>
+                    </h1>
+                    <p class="text-sky-900 font-bold text-base sm:text-lg bg-white/75 inline-block px-4 py-2 rounded-2xl border border-sky-200">
+                        🗺️ Misi Mengenal Sifat Wajib, Mustahil, dan Jaiz bagi Rasul
+                    </p>
+
+                    <!-- Pratinjau Visual Kerajaan & Karakter Penjelajah Cilik -->
+                    <div class="relative rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-sky-200">
+                        <img src="./1.jpg" alt="Peta Kerajaan Teladan Rasul"
+                            class="w-full h-56 sm:h-64 object-cover"
+                            onerror="this.style.display='none'; document.getElementById('welcome-svg-fallback').classList.remove('hidden');">
+                        <!-- Cadangan SVG jika 1.jpg belum ditemukan di direktori -->
+                        <div id="welcome-svg-fallback" class="hidden w-full h-56 sm:h-64 bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-200 flex items-center justify-center p-4">
+                            <div class="text-center">
+                                <div class="text-6xl mb-2 animate-float">🏝️🏰⛰️</div>
+                                <div class="font-display font-bold text-emerald-900 text-xl">Pulau Kerajaan Teladan Rasul</div>
+                                <div class="text-xs text-sky-900 font-semibold">5 Wilayah Petualangan + Gerbang Ilmu</div>
+                            </div>
+                        </div>
+                        <!-- Overlay Karakter Penjelajah Cilik -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm rounded-2xl p-3 border-2 border-emerald-200 flex items-center gap-3 shadow-lg">
+                            <!-- Ilustrasi SVG Karakter Penjelajah Cilik -->
+                            <div class="w-14 h-14 flex-shrink-0 rounded-2xl bg-gradient-to-br from-amber-200 to-emerald-200 border-2 border-amber-400 flex items-center justify-center animate-float">
+                                <svg viewBox="0 0 64 64" class="w-12 h-12">
+                                    <!-- Topi Penjelajah / Peci Lucu -->
+                                    <ellipse cx="32" cy="22" rx="18" ry="8" fill="#059669"/>
+                                    <path d="M18 22 C18 10, 46 10, 46 22 Z" fill="#10b981"/>
+                                    <circle cx="32" cy="14" r="3" fill="#fbbf24"/>
+                                    <!-- Wajah ceria anak -->
+                                    <circle cx="32" cy="34" r="14" fill="#fde68a"/>
+                                    <circle cx="27" cy="32" r="2.2" fill="#1e293b"/>
+                                    <circle cx="37" cy="32" r="2.2" fill="#1e293b"/>
+                                    <path d="M27 39 Q32 44 37 39" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                    <!-- Syal Emas -->
+                                    <path d="M20 47 Q32 53 44 47 L46 58 L18 58 Z" fill="#0284c7"/>
+                                    <path d="M22 46 Q32 51 42 46 L40 52 Q32 55 24 52 Z" fill="#f59e0b"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-700 leading-snug">
+                                <strong class="text-emerald-800">Halo, Penjelajah Cilik!</strong><br>
+                                Ayo bantu menyelamatkan <strong>Kerajaan Teladan Rasul</strong> dengan mengumpulkan bintang kebaikan di 5 wilayah dan membuka Gerbang Ilmu!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Form Identitas Pemain -->
+                <div class="lg:col-span-5">
+                    <div class="card-3d rounded-3xl p-6 sm:p-7">
+                        <div class="text-center mb-5">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-3xl shadow-md border-2 border-white mb-2">
+                                🎒
+                            </div>
+                            <h2 class="font-display text-2xl font-bold text-emerald-900">Identitas Penjelajah</h2>
+                            <p class="text-sm text-slate-600">Isi namamu dulu sebelum memulai misi!</p>
+                        </div>
+
+                        <form id="form-identity" onsubmit="App.startAdventure(event)" class="space-y-4">
+                            <div>
+                                <label for="input-name" class="block text-sm font-extrabold text-emerald-900 mb-1.5">
+                                    1. Nama Lengkap Siswa
+                                </label>
+                                <input id="input-name" type="text" required minlength="2" maxlength="40"
+                                    placeholder="Contoh: Ahmad Fauzan"
+                                    class="w-full px-4 py-3.5 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-base font-bold text-slate-800 bg-emerald-50/40 transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-extrabold text-emerald-900 mb-1.5">
+                                    2. Pilih Kelas
+                                </label>
+                                <div class="grid grid-cols-3 gap-2.5" id="class-selector">
+                                    <button type="button" data-kelas="4A" onclick="App.selectClass('4A')"
+                                        class="class-btn btn-3d btn-emerald py-3 rounded-2xl font-display font-bold text-lg">
+                                        4A
+                                    </button>
+                                    <button type="button" data-kelas="4B" onclick="App.selectClass('4B')"
+                                        class="class-btn btn-3d btn-white py-3 rounded-2xl font-display font-bold text-lg">
+                                        4B
+                                    </button>
+                                    <button type="button" data-kelas="4C" onclick="App.selectClass('4C')"
+                                        class="class-btn btn-3d btn-white py-3 rounded-2xl font-display font-bold text-lg">
+                                        4C
+                                    </button>
+                                </div>
+                                <input type="hidden" id="input-class" value="4A">
+                            </div>
+
+                            <button type="submit"
+                                class="w-full btn-3d btn-gold py-4 rounded-2xl font-display font-bold text-xl tracking-wide flex items-center justify-center gap-2 mt-2">
+                                <span>🚀</span> MULAI PETUALANGAN
+                            </button>
+                        </form>
+
+                        <!-- Tombol Lanjutkan jika ada progres tersimpan -->
+                        <div id="resume-box" class="hidden mt-4 pt-4 border-t-2 border-dashed border-emerald-100 text-center">
+                            <p class="text-xs text-slate-600 mb-2">Ada petualangan terakhir atas nama <strong id="resume-name" class="text-emerald-700"></strong>:</p>
+                            <button onclick="App.resumeSavedPlayer()" class="w-full btn-3d btn-sky py-2.5 rounded-xl font-bold text-sm">
+                                🗺️ Lanjutkan Petualangan Terakhir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             2. PETA PETUALANGAN (MENGGUNAKAN GAMBAR 1.JPG)
+             ===================================================== -->
+        <section id="screen-map" class="hidden animate-pop space-y-4">
+            <!-- Header Status Petualangan -->
+            <div class="card-3d rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-2xl shadow text-white">
+                        🧭
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-900">Peta Kerajaan Teladan Rasul</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+                            Pilih wilayah yang menyala untuk menyelesaikan misi secara berurutan!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-amber-50 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5 font-extrabold text-amber-800 text-sm">
+                        <span>⭐</span> <span id="map-total-stars">0</span> / 25 Bintang
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5 font-extrabold text-emerald-800 text-sm">
+                        <span>🏆</span> Skor: <span id="map-avg-score">0</span>
+                    </div>
+                    <button id="btn-view-final-result" onclick="App.showResultScreen()"
+                        class="hidden btn-3d btn-gold px-4 py-1.5 rounded-2xl font-bold text-sm flex items-center gap-1">
+                        <span>📜</span> Lihat Hasil & Sertifikat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Peta Interaktif Berbasis Gambar 1.jpg -->
+            <div class="map-stage" id="adventure-map-stage">
+                <!-- Gambar Utama dari Pengguna (1.jpg) -->
+                <img id="map-bg-img" src="./1.jpg" alt="Peta Pulau Kerajaan Teladan Rasul"
+                    class="w-full h-full object-cover select-none pointer-events-none"
+                    onerror="MapUI.handleImageError()">
+
+                <!-- Peta Ilustrasi SVG Cadangan (Otomatis aktif jika 1.jpg tidak ditemukan di browser) -->
+                <svg id="map-svg-fallback" viewBox="0 0 900 600" class="hidden w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#0ea5e9"/>
+                            <stop offset="100%" stop-color="#0369a1"/>
+                        </linearGradient>
+                        <linearGradient id="lavaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fb923c"/>
+                            <stop offset="100%" stop-color="#dc2626"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Langit & Laut -->
+                    <rect width="900" height="600" fill="url(#seaGrad)"/>
+                    <!-- Awan Kartun -->
+                    <g fill="#ffffff" opacity="0.88">
+                        <ellipse cx="140" cy="80" rx="75" ry="26"/>
+                        <ellipse cx="185" cy="70" rx="50" ry="24"/>
+                        <ellipse cx="520" cy="95" rx="90" ry="28"/>
+                        <ellipse cx="770" cy="75" rx="80" ry="25"/>
+                    </g>
+                    <!-- Pulau Utama -->
+                    <path d="M160 390 Q170 250 320 210 Q450 140 580 210 Q760 220 820 340 Q850 450 740 490 Q580 540 450 560 Q280 530 190 470 Z" fill="#fef08a" stroke="#d97706" stroke-width="4"/>
+                    <!-- Bioma 1: Desa Hijau Kejujuran (Kiri) -->
+                    <path d="M175 380 Q190 280 340 270 Q380 360 350 430 Q240 450 175 380 Z" fill="#22c55e"/>
+                    <g transform="translate(230,315)">
+                        <rect x="0" y="15" width="38" height="28" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+                        <polygon points="-5,17 19,-4 43,17" fill="#ef4444"/>
+                        <rect x="46" y="22" width="32" height="22" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                        <polygon points="42,24 62,6 82,24" fill="#f59e0b"/>
+                    </g>
+                    <!-- Bioma 2: Istana Amanah (Kanan Bawah - Gurun) -->
+                    <path d="M590 360 Q740 340 790 420 Q740 480 610 470 Z" fill="#fde68a"/>
+                    <g transform="translate(650,375)">
+                        <rect x="0" y="12" width="68" height="40" rx="6" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                        <rect x="14" y="0" width="40" height="22" rx="4" fill="#f59e0b"/>
+                        <path d="M26 52 L26 34 Q34 26 42 34 L42 52 Z" fill="#451a03"/>
+                    </g>
+                    <!-- Bioma 3: Menara Cahaya Tablig (Tengah Atas) -->
+                    <path d="M370 250 Q450 170 530 250 Q510 320 390 320 Z" fill="#10b981"/>
+                    <g transform="translate(428,125)">
+                        <rect x="6" y="20" width="32" height="82" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+                        <rect x="0" y="10" width="44" height="16" rx="5" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+                        <circle cx="22" cy="18" r="7" fill="#ffffff"/>
+                    </g>
+                    <!-- Bioma 4: Pegunungan Kecerdasan (Kanan Atas - Salju) -->
+                    <polygon points="620,330 725,130 830,330" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+                    <polygon points="685,208 725,130 765,208 745,220 725,205 705,220" fill="#ffffff"/>
+                    <!-- Bioma 5: Gua Bayangan & Taman Jaiz (Tengah Bawah) -->
+                    <path d="M385 450 Q450 405 515 450 L495 555 Q450 570 405 555 Z" fill="#451a03" stroke="#78350f" stroke-width="4"/>
+                    <path d="M405 470 Q450 440 495 470 L482 548 L418 548 Z" fill="url(#lavaGrad)"/>
+                    <!-- Kolam Taman Jaiz -->
+                    <ellipse cx="555" cy="340" rx="46" ry="26" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+                    <!-- Bioma 6: Tebing Melayang Gerbang Ilmu (Kiri Atas) -->
+                    <g transform="translate(155,115)">
+                        <polygon points="0,35 125,35 90,85 35,75" fill="#64748b"/>
+                        <ellipse cx="62" cy="34" rx="65" ry="18" fill="#10b981"/>
+                        <path d="M40 30 L40 5 Q62 -10 84 5 L84 30 Z" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
+                    </g>
+                </svg>
+
+                <!-- Garis Jalur Petualangan (SVG Overlay) -->
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-10">
+                    <path d="M 28 56 Q 52 68 75 66 Q 68 44 50 28 Q 66 26 80 36 Q 68 62 50 78 Q 30 56 24 24"
+                        fill="none" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="2.2, 1.8" opacity="0.85"/>
+                </svg>
+
+                <!-- Wadah Pin Lokasi (Diisi Dinamis oleh JS) -->
+                <div id="map-pins-container" class="absolute inset-0 z-20"></div>
+
+                <!-- Tombol Kecil untuk Memuat Gambar Peta 1.jpg Secara Manual jika Dibuka Offline -->
+                <label class="absolute bottom-2.5 right-2.5 z-30 bg-white/90 hover:bg-white text-slate-700 text-[11px] font-bold px-2.5 py-1.5 rounded-xl shadow cursor-pointer border border-slate-200 flex items-center gap-1" title="Pilih gambar peta 1.jpg dari perangkatmu">
+                    <span>🖼️</span> <span class="hidden sm:inline">Muat Peta 1.jpg</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="MapUI.loadCustomMapImage(event)">
+                </label>
+            </div>
+
+            <!-- Daftar Kartu Wilayah (Memudahkan akses di HP layar kecil / Smart TV) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="map-cards-list"></div>
+        </section>
+
+        <!-- =====================================================
+             3. LAYAR LEVEL (CERITA, MATERI, TANTANGAN, MENANG)
+             ===================================================== -->
+        <section id="screen-level" class="hidden animate-pop space-y-4">
+            <!-- Header Level -->
+            <div class="card-3d rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="App.backToMap()" class="btn-3d btn-white px-3.5 py-2 rounded-2xl font-bold text-sm flex items-center gap-1">
+                        ⬅️ Peta
+                    </button>
+                    <div>
+                        <div id="lvl-badge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">LEVEL 1</div>
+                        <h2 id="lvl-title" class="font-display text-lg sm:text-2xl font-bold text-emerald-950">Desa Cahaya Kejujuran</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-review-material" onclick="LevelEngine.openMaterialView()" class="hidden btn-3d btn-sky px-3 py-2 rounded-2xl font-bold text-xs sm:text-sm">
+                        📖 Ulangi Materi
+                    </button>
+                    <div class="bg-amber-50 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl font-extrabold text-amber-800 text-sm">
+                        ⭐ <span id="lvl-score-display">0</span> Poin
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE A: CERITA PEMBUKA & MATERI PEMBELAJARAN -->
+            <div id="lvl-phase-material" class="card-3d rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                    <!-- Ilustrasi SVG Tematik (Tanpa Visualisasi Fisik Nabi/Rasul) -->
+                    <div class="md:col-span-5">
+                        <div id="lvl-illustration" class="w-full aspect-square max-h-64 mx-auto rounded-3xl bg-gradient-to-br from-emerald-50 via-sky-50 to-amber-50 border-4 border-white shadow-inner flex items-center justify-center p-4"></div>
+                    </div>
+                    <!-- Cerita & Materi -->
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-2xl">
+                            <div class="text-xs font-extrabold text-sky-700 uppercase mb-1">📜 Cerita Petualangan</div>
+                            <p id="lvl-story" class="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl space-y-2">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="text-xs font-extrabold text-emerald-800 uppercase">📚 Materi Pembelajaran</div>
+                                <button id="btn-narrate" onclick="LevelEngine.narrateMaterial()"
+                                    class="btn-3d btn-gold px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                    <span>🔊</span> Dengarkan Narasi Materi
+                                </button>
+                            </div>
+                            <div id="lvl-material-content" class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-2"></div>
+                        </div>
+
+                        <button onclick="LevelEngine.startChallenges()"
+                            class="w-full btn-3d btn-emerald py-4 rounded-2xl font-display font-bold text-xl flex items-center justify-center gap-2">
+                            <span>⚔️</span> MULAI TANTANGAN MISI (5 TANTANGAN)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE B: TANTANGAN INTERAKTIF -->
+            <div id="lvl-phase-challenge" class="hidden space-y-4">
+                <!-- Progress Bar Tantangan -->
+                <div class="card-3d rounded-2xl p-3.5 flex items-center justify-between gap-4">
+                    <div class="text-xs sm:text-sm font-extrabold text-emerald-900 whitespace-nowrap">
+                        Tantangan <span id="q-current">1</span> / <span id="q-total">5</span>
+                    </div>
+                    <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                        <div id="q-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                    <button onclick="LevelEngine.showHint()" class="btn-3d btn-gold px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 whitespace-nowrap">
+                        💡 Petunjuk
+                    </button>
+                </div>
+
+                <!-- Area Soal Interaktif -->
+                <div id="challenge-card" class="card-3d rounded-3xl p-5 sm:p-7 space-y-5">
+                    <div class="flex items-center gap-2">
+                        <span id="q-type-badge" class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">Pilihan Ganda</span>
+                    </div>
+                    <h3 id="q-prompt" class="font-display text-lg sm:text-2xl font-bold text-slate-900 leading-snug"></h3>
+
+                    <!-- Kontainer Hint -->
+                    <div id="q-hint-box" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 p-3.5 rounded-2xl text-sm font-semibold flex items-start gap-2">
+                        <span class="text-xl">💡</span>
+                        <span id="q-hint-text"></span>
+                    </div>
+
+                    <!-- Wadah Mekanik Interaktif (Pilihan Ganda / Benar-Salah / Multi-Pilih / Drag-Drop / Puzzle) -->
+                    <div id="q-interactive-area" class="space-y-3"></div>
+
+                    <!-- Umpan Balik Jawaban -->
+                    <div id="q-feedback" class="hidden rounded-2xl p-4 border-2 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span id="q-feedback-icon" class="text-3xl"></span>
+                            <div class="flex-1">
+                                <div id="q-feedback-title" class="font-display font-bold text-lg"></div>
+                                <p id="q-feedback-text" class="text-sm font-semibold mt-0.5"></p>
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2">
+                            <button id="btn-retry-q" onclick="LevelEngine.retryQuestion()" class="hidden btn-3d btn-gold px-5 py-2.5 rounded-xl font-bold text-sm">
+                                🔄 Coba Lagi
+                            </button>
+                            <button id="btn-next-q" onclick="LevelEngine.nextQuestion()" class="hidden btn-3d btn-emerald px-6 py-2.5 rounded-xl font-bold text-sm">
+                                Lanjut ➡️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FASE C: LAYAR KEMENANGAN LEVEL -->
+            <div id="lvl-phase-complete" class="hidden card-3d rounded-3xl p-6 sm:p-10 text-center space-y-5 animate-pop">
+                <div class="text-6xl animate-float">🎉🏆✨</div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-emerald-800">Misi Wilayah Selesai!</h2>
+                <p id="complete-msg" class="text-slate-700 font-bold text-base sm:text-lg max-w-xl mx-auto"></p>
+
+                <div class="flex justify-center gap-2 text-4xl sm:text-5xl" id="complete-stars"></div>
+
+                <div class="inline-block bg-emerald-50 border-2 border-emerald-200 px-8 py-4 rounded-3xl">
+                    <div class="text-xs font-extrabold text-emerald-700 uppercase">Skor Wilayah Ini</div>
+                    <div id="complete-score" class="font-display text-4xl font-bold text-emerald-900">100</div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="LevelEngine.openMaterialView()" class="btn-3d btn-white px-5 py-3 rounded-2xl font-bold">
+                        📖 Ulangi Materi
+                    </button>
+                    <button onclick="App.backToMap()" class="btn-3d btn-emerald px-8 py-3 rounded-2xl font-display font-bold text-lg">
+                        🗺️ Kembali ke Peta Petualangan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. FINAL BOSS – PENJAGA GERBANG ILMU (10 SOAL)
+             ===================================================== -->
+        <section id="screen-boss" class="hidden animate-pop space-y-4">
+            <div class="card-3d rounded-3xl p-5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-sky-800 text-white border-amber-300 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center text-3xl shadow-lg">
+                        ⛩️
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">FINAL BOSS • TANTANGAN TERAKHIR</div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold">Penjaga Gerbang Ilmu</h2>
+                        <p class="text-xs sm:text-sm text-emerald-100">Jawab minimal <strong>7 dari 10 soal</strong> dengan benar untuk membuka Gerbang Kerajaan!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-2xl font-extrabold text-amber-200 text-sm">
+                        Benar: <span id="boss-correct-count">0</span> / 10
+                    </div>
+                    <button onclick="App.backToMap()" class="btn-3d btn-white px-3 py-2 rounded-xl text-xs font-bold">
+                        ⬅️ Peta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Soal Boss -->
+            <div id="boss-question-box" class="card-3d rounded-3xl p-5 sm:p-7 space-y-5">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="bg-amber-100 text-amber-900 font-extrabold text-xs px-3 py-1 rounded-full">
+                        Soal Boss <span id="boss-q-num">1</span> / 10
+                    </span>
+                    <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden max-w-md">
+                        <div id="boss-progress" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <h3 id="boss-q-text" class="font-display text-lg sm:text-2xl font-bold text-slate-900"></h3>
+                <div id="boss-options" class="grid grid-cols-1 gap-3"></div>
+
+                <div id="boss-feedback" class="hidden rounded-2xl p-4 border-2">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span id="boss-fb-icon" class="text-2xl"></span>
+                            <div>
+                                <div id="boss-fb-title" class="font-display font-bold"></div>
+                                <div id="boss-fb-desc" class="text-xs sm:text-sm font-semibold"></div>
+                            </div>
+                        </div>
+                        <button onclick="BossEngine.next()" class="btn-3d btn-emerald px-5 py-2 rounded-xl font-bold text-sm">
+                            Lanjut ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hasil Boss (Jika gagal < 7) -->
+            <div id="boss-fail-box" class="hidden card-3d rounded-3xl p-7 text-center space-y-4">
+                <div class="text-6xl">🛡️</div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-700">Gerbang Ilmu Belum Terbuka</h3>
+                <p class="text-slate-700 font-semibold">
+                    Kamu menjawab benar <strong id="boss-fail-score" class="text-emerald-700"></strong> dari 10 soal. Dibutuhkan minimal <strong>7 jawaban benar</strong> untuk membuka gerbang. Jangan menyerah, yuk coba lagi!
+                </p>
+                <div class="flex justify-center gap-3 flex-wrap">
+                    <button onclick="App.backToMap()" class="btn-3d btn-white px-5 py-3 rounded-2xl font-bold">🗺️ Belajar Lagi di Peta</button>
+                    <button onclick="BossEngine.start()" class="btn-3d btn-gold px-7 py-3 rounded-2xl font-display font-bold text-lg">🔄 Coba Tantangan Boss Lagi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             5. HALAMAN HASIL AKHIR & SERTIFIKAT DIGITAL
+             ===================================================== -->
+        <section id="screen-result" class="hidden animate-pop space-y-5">
+            <div class="card-3d rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Header Pencapaian -->
+                <div class="text-center space-y-2">
+                    <div class="text-5xl sm:text-6xl animate-float">👑🌟🏰</div>
+                    <div class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-xs px-4 py-1 rounded-full uppercase">
+                        Gerbang Kerajaan Teladan Terbuka!
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-900">Laporan Hasil Petualangan</h2>
+                    <div id="res-predicate" class="inline-block bg-gradient-to-r from-amber-400 to-amber-500 text-white font-display font-bold text-lg sm:text-xl px-6 py-2 rounded-2xl shadow-md">
+                        Penjelajah Teladan Rasul
+                    </div>
+                </div>
+
+                <!-- Identitas & Ringkasan Nilai -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs font-bold text-sky-700">Nama Siswa</div>
+                        <div id="res-name" class="font-display font-bold text-base sm:text-lg text-slate-900 truncate">-</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs font-bold text-emerald-700">Kelas & Tanggal</div>
+                        <div id="res-class-date" class="font-display font-bold text-sm sm:text-base text-slate-900">-</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs font-bold text-amber-800">Total Nilai Akhir</div>
+                        <div id="res-final-score" class="font-display font-bold text-2xl sm:text-3xl text-amber-600">0</div>
+                    </div>
+                    <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-3.5 text-center">
+                        <div class="text-xs font-bold text-yellow-800">Total Bintang</div>
+                        <div id="res-total-stars" class="font-display font-bold text-2xl sm:text-3xl text-yellow-600">⭐ 0</div>
+                    </div>
+                </div>
+
+                <!-- Skor Per Level -->
+                <div>
+                    <h3 class="font-display font-bold text-lg text-emerald-900 mb-2.5">📊 Rincian Skor Setiap Wilayah</h3>
+                    <div id="res-level-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+                </div>
+
+                <!-- Analisis Materi Dikuasai & Perlu Dipelajari -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                        <h4 class="font-display font-bold text-emerald-900 mb-2">✅ Materi yang Sudah Dikuasai</h4>
+                        <ul id="res-mastered" class="text-sm font-semibold text-emerald-800 space-y-1 list-disc list-inside"></ul>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                        <h4 class="font-display font-bold text-amber-900 mb-2">📚 Materi yang Perlu Dipelajari Kembali</h4>
+                        <ul id="res-review" class="text-sm font-semibold text-amber-800 space-y-1 list-disc list-inside"></ul>
+                    </div>
+                </div>
+
+                <!-- Sertifikat Digital -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="font-display font-bold text-lg text-emerald-900 text-center">📜 Sertifikat Digital Penjelajah Kerajaan Teladan Rasul</h3>
+                    <div class="max-w-3xl mx-auto rounded-2xl overflow-hidden border-4 border-amber-400 shadow-xl bg-white">
+                        <canvas id="certificate-canvas" width="1200" height="800" class="w-full h-auto block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="CertificateEngine.download()" class="btn-3d btn-gold px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span>⬇️</span> Unduh Sertifikat
+                    </button>
+                    <button onclick="App.backToMap()" class="btn-3d btn-sky px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span>🗺️</span> Lihat Peta / Hasil
+                    </button>
+                    <button onclick="App.playAgain()" class="btn-3d btn-emerald px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span>🔄</span> Main Lagi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             6. DASHBOARD GURU (DILINDUNGI LOGIN)
+             ===================================================== -->
+        <section id="screen-teacher" class="hidden animate-pop space-y-5">
+            <div class="card-3d rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-sky-800 to-emerald-800 text-white border-white">
+                <div>
+                    <div class="text-xs font-extrabold text-amber-300 uppercase">Panel Evaluasi Pembelajaran PAI Kelas 4 SD</div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">👩‍🏫 Dashboard Guru</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="TeacherUI.exportExcel()" class="btn-3d btn-gold px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                        <span>📥</span> Unduh Laporan Excel
+                    </button>
+                    <button onclick="TeacherUI.close()" class="btn-3d btn-white px-4 py-2.5 rounded-2xl font-bold text-sm">
+                        ⬅️ Kembali ke Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Statistik Ringkas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="card-3d rounded-2xl p-4">
+                    <div class="text-xs font-bold text-slate-500">Total Siswa Bermain</div>
+                    <div id="td-total-students" class="font-display text-3xl font-bold text-sky-700 mt-1">0</div>
+                </div>
+                <div class="card-3d rounded-2xl p-4">
+                    <div class="text-xs font-bold text-slate-500">Rata-rata Nilai Akhir</div>
+                    <div id="td-avg-score" class="font-display text-3xl font-bold text-emerald-700 mt-1">0</div>
+                </div>
+                <div class="card-3d rounded-2xl p-4">
+                    <div class="text-xs font-bold text-slate-500">Persentase Ketuntasan (≥70)</div>
+                    <div id="td-pass-rate" class="font-display text-3xl font-bold text-amber-600 mt-1">0%</div>
+                </div>
+                <div class="card-3d rounded-2xl p-4">
+                    <div class="text-xs font-bold text-slate-500">Materi Paling Sering Salah</div>
+                    <div id="td-hardest-topic" class="font-display text-base sm:text-lg font-bold text-rose-600 mt-1 leading-tight">-</div>
+                </div>
+            </div>
+
+            <!-- Filter Kelas & Tabel Rekap Siswa -->
+            <div class="card-3d rounded-3xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="font-display font-bold text-xl text-emerald-900">📋 Rekap Hasil Belajar Siswa</h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="td-filter-class" onchange="TeacherUI.render()" class="px-3.5 py-2 rounded-xl border-2 border-emerald-200 font-bold text-sm bg-emerald-50 text-emerald-900">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="4A">Kelas 4A</option>
+                            <option value="4B">Kelas 4B</option>
+                            <option value="4C">Kelas 4C</option>
+                        </select>
+                        <button onclick="TeacherUI.confirmClearData()" class="px-3.5 py-2 rounded-xl border-2 border-rose-200 bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100">
+                            🗑️ Reset Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-emerald-700 text-white font-bold">
+                                <th class="p-3">No</th>
+                                <th class="p-3">Nama Siswa</th>
+                                <th class="p-3">Kelas</th>
+                                <th class="p-3 text-center">L1<br><span class="text-[10px] font-normal">Siddiq</span></th>
+                                <th class="p-3 text-center">L2<br><span class="text-[10px] font-normal">Amanah</span></th>
+                                <th class="p-3 text-center">L3<br><span class="text-[10px] font-normal">Tablig</span></th>
+                                <th class="p-3 text-center">L4<br><span class="text-[10px] font-normal">Fatanah</span></th>
+                                <th class="p-3 text-center">L5<br><span class="text-[10px] font-normal">Mustahil/Jaiz</span></th>
+                                <th class="p-3 text-center">Boss</th>
+                                <th class="p-3 text-center">Nilai Akhir</th>
+                                <th class="p-3">Predikat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="td-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         MODAL LOGIN GURU & MODAL PESAN KUSTOM (TANPA alert/confirm)
+         ========================================================= -->
+    <div id="modal-teacher-login" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d rounded-3xl p-6 max-w-sm w-full space-y-4 animate-pop">
+            <div class="text-center">
+                <div class="text-4xl mb-1">🔐</div>
+                <h3 class="font-display text-2xl font-bold text-emerald-900">Login Dashboard Guru</h3>
+                <p class="text-xs text-slate-600 mt-1">Masukkan kata sandi guru untuk melihat rekap nilai siswa.<br><span class="text-sky-700 font-bold">(Sandi default: guru123)</span></p>
+            </div>
+            <input id="teacher-pass-input" type="password" placeholder="Masukkan kata sandi..."
+                onkeydown="if(event.key==='Enter') TeacherUI.verifyLogin()"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-center">
+            <div id="teacher-login-err" class="hidden text-xs font-bold text-rose-600 text-center">Kata sandi salah! Coba: guru123</div>
+            <div class="flex gap-2">
+                <button onclick="TeacherUI.closeLogin()" class="flex-1 btn-3d btn-white py-2.5 rounded-xl font-bold text-sm">Batal</button>
+                <button onclick="TeacherUI.verifyLogin()" class="flex-1 btn-3d btn-emerald py-2.5 rounded-xl font-bold text-sm">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pesan / Konfirmasi Ramah Anak -->
+    <div id="modal-dialog" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-3d rounded-3xl p-6 max-w-sm w-full text-center space-y-4 animate-pop">
+            <div id="dialog-icon" class="text-5xl">✨</div>
+            <h3 id="dialog-title" class="font-display text-xl font-bold text-emerald-900">Informasi</h3>
+            <p id="dialog-msg" class="text-sm font-semibold text-slate-700"></p>
+            <div id="dialog-actions" class="flex justify-center gap-2 pt-1"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT UTAMA GAME EDUKASI
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           1. SISTEM AUDIO (TONE.JS) & NARASI SUARA (WEB SPEECH API)
+           ========================================================= */
+        const SoundFX = {
+            enabled: true,
+            initialized: false,
+            synth: null,
+            bgmLoop: null,
+
+            async init() {
+                if (this.initialized) return;
+                try {
+                    await Tone.start();
+                    this.synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.3 }
+                    }).toDestination();
+                    this.synth.volume.value = -10;
+
+                    // Melodi latar lembut dan ceria
+                    const bgmSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.08, decay: 0.2, sustain: 0.2, release: 0.5 }
+                    }).toDestination();
+                    bgmSynth.volume.value = -24;
+
+                    const notes = ["C4", "E4", "G4", "A4", "G4", "E4", "D4", "G4"];
+                    let step = 0;
+                    this.bgmLoop = new Tone.Loop((time) => {
+                        if (this.enabled) {
+                            bgmSynth.triggerAttackRelease(notes[step % notes.length], "8n", time);
+                            step++;
+                        }
+                    }, "2n");
+                    Tone.Transport.bpm.value = 105;
+                    this.bgmLoop.start(0);
+                    Tone.Transport.start();
+                    this.initialized = true;
+                } catch (e) {
+                    console.warn("Audio belum siap:", e);
+                }
+            },
+
+            toggleAudio() {
+                this.init();
+                this.enabled = !this.enabled;
+                document.getElementById('audio-icon').textContent = this.enabled ? '🔊' : '🔇';
+                if (!this.enabled && window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+            },
+
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                if (this.synth) this.synth.triggerAttackRelease("E5", "32n");
+            },
+
+            playCorrect() {
+                if (!this.enabled) return;
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    this.synth.triggerAttackRelease("C5", "16n", now);
+                    this.synth.triggerAttackRelease("E5", "16n", now + 0.09);
+                    this.synth.triggerAttackRelease("G5", "8n", now + 0.18);
+                }
+            },
+
+            playWrong() {
+                if (!this.enabled) return;
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    this.synth.triggerAttackRelease("D4", "16n", now);
+                    this.synth.triggerAttackRelease("C4", "8n", now + 0.12);
+                }
+            },
+
+            playWin() {
+                if (!this.enabled) return;
+                this.init();
+                if (this.synth) {
+                    const now = Tone.now();
+                    ["C5", "E5", "G5", "C6"].forEach((n, i) => {
+                        this.synth.triggerAttackRelease(n, "8n", now + i * 0.12);
+                    });
+                }
+            },
+
+            speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    UI.alert('Narasi Suara', 'Browser perangkat ini belum mendukung fitur baca suara otomatis.', '🔇');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'id-ID';
+                utter.rate = 0.95;
+                utter.pitch = 1.08;
+                window.speechSynthesis.speak(utter);
+            }
+        };
+
+        /* =========================================================
+           2. UTILITAS UI (MODAL RAMAH ANAK & KONFETI)
+           ========================================================= */
+        const UI = {
+            alert(title, msg, icon = '✨', onOk = null) {
+                document.getElementById('dialog-icon').textContent = icon;
+                document.getElementById('dialog-title').textContent = title;
+                document.getElementById('dialog-msg').textContent = msg;
+                const actions = document.getElementById('dialog-actions');
+                actions.innerHTML = '';
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d btn-emerald px-6 py-2.5 rounded-xl font-bold text-sm';
+                btn.textContent = 'Mengerti';
+                btn.onclick = () => {
+                    document.getElementById('modal-dialog').classList.add('hidden');
+                    if (onOk) onOk();
+                };
+                actions.appendChild(btn);
+                document.getElementById('modal-dialog').classList.remove('hidden');
+            },
+
+            confirm(title, msg, icon, onYes) {
+                document.getElementById('dialog-icon').textContent = icon;
+                document.getElementById('dialog-title').textContent = title;
+                document.getElementById('dialog-msg').textContent = msg;
+                const actions = document.getElementById('dialog-actions');
+                actions.innerHTML = '';
+
+                const btnNo = document.createElement('button');
+                btnNo.className = 'btn-3d btn-white px-5 py-2.5 rounded-xl font-bold text-sm';
+                btnNo.textContent = 'Batal';
+                btnNo.onclick = () => document.getElementById('modal-dialog').classList.add('hidden');
+
+                const btnYes = document.createElement('button');
+                btnYes.className = 'btn-3d btn-emerald px-5 py-2.5 rounded-xl font-bold text-sm';
+                btnYes.textContent = 'Ya, Lanjutkan';
+                btnYes.onclick = () => {
+                    document.getElementById('modal-dialog').classList.add('hidden');
+                    onYes();
+                };
+
+                actions.appendChild(btnNo);
+                actions.appendChild(btnYes);
+                document.getElementById('modal-dialog').classList.remove('hidden');
+            },
+
+            confetti() {
+                const colors = ['#10b981', '#f59e0b', '#0ea5e9', '#fbbf24', '#ec4899', '#a855f7'];
+                for (let i = 0; i < 45; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'confetti-piece rounded-sm';
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3400);
+                }
+            }
+        };
+
+        /* =========================================================
+           3. DATA MATERI & 5 LEVEL + FINAL BOSS (PAI KELAS 4 SD)
+           Catatan: Tanpa visualisasi fisik Nabi/Rasul (hanya simbol,
+           cahaya, lentera, buku, timbangan, dan lingkungan).
+           ========================================================= */
+        const LEVELS = [
+            {
+                id: 1,
+                key: 'siddiq',
+                topicName: 'Sifat Wajib: Siddiq (Jujur)',
+                title: 'Desa Cahaya Kejujuran',
+                subtitle: 'Sifat Wajib Rasul: Siddiq',
+                icon: '🏮',
+                // Posisi koordinat pin pada gambar peta 1.jpg (Desa hijau di kiri)
+                pos: { left: 28, top: 55 },
+                story: 'Selamat datang di Desa Cahaya Kejujuran! Lentera desa ini tiba-tiba meredup karena beberapa warga bingung memilih sikap yang jujur. Ayo bantu mereka agar cahaya kejujuran kembali bersinar terang!',
+                materialHtml: `
+                    <p><strong>Siddiq</strong> artinya <strong>benar atau jujur</strong> dalam perkataan dan perbuatan.</p>
+                    <p>Para Rasul Allah selalu berkata jujur dan tidak pernah berbohong sedikit pun.</p>
+                    <p><strong>Contoh perilaku jujur:</strong> mengakui kesalahan, tidak menyontek saat ujian, dan berkata apa adanya kepada orang tua serta guru.</p>
+                `,
+                narration: 'Materi Level 1, Sifat Wajib Rasul Siddiq. Siddiq artinya benar atau jujur dalam perkataan dan perbuatan. Para Rasul Allah selalu berkata jujur dan tidak pernah berbohong. Contoh perilaku jujur adalah mengakui kesalahan dengan berani, tidak menyontek saat ujian, dan berkata apa adanya.',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="82" fill="#fef3c7"/>
+                    <circle cx="100" cy="100" r="56" fill="#fde68a" opacity="0.8"/>
+                    <!-- Lentera Cahaya Kejujuran -->
+                    <rect x="74" y="64" width="52" height="72" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="6"/>
+                    <ellipse cx="100" cy="100" rx="16" ry="22" fill="#f59e0b"/>
+                    <ellipse cx="100" cy="102" rx="8" ry="12" fill="#fef08a"/>
+                    <rect x="66" y="54" width="68" height="14" rx="7" fill="#059669"/>
+                    <rect x="66" y="132" width="68" height="14" rx="7" fill="#059669"/>
+                    <path d="M84 54 Q100 28 116 54" fill="none" stroke="#047857" stroke-width="6"/>
+                    <text x="100" y="176" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="18" fill="#065f46">SIDDIQ = JUJUR</text>
+                </svg>`,
+                challenges: [
+                    {
+                        type: 'choice',
+                        badge: 'Memilih Tindakan Tepat',
+                        prompt: 'Ali tidak sengaja memecahkan vas bunga milik temannya. Apa yang sebaiknya Ali lakukan?',
+                        hint: 'Orang yang memiliki sifat Siddiq berani berkata benar meskipun sedang berbuat salah.',
+                        options: [
+                            'A. Menyalahkan orang lain agar tidak dimarahi.',
+                            'B. Mengakui kesalahan dengan jujur dan meminta maaf.',
+                            'C. Berpura-pura tidak tahu dan pergi diam-diam.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Hebat! Mengakui kesalahan dengan jujur adalah cerminan sifat Siddiq.',
+                        explainWrong: 'Menyalahkan orang lain atau berpura-pura tidak tahu adalah perbuatan tidak jujur. Ayo pilih sikap jujur!'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Benar atau Salah',
+                        prompt: 'Sifat wajib Rasul "Siddiq" artinya benar atau jujur dalam perkataan maupun perbuatan.',
+                        hint: 'Ingat arti kata Siddiq yang baru saja kita pelajari di Desa Cahaya Kejujuran.',
+                        answer: true,
+                        explainRight: 'Benar sekali! Siddiq artinya benar atau jujur.',
+                        explainWrong: 'Kurang tepat. Siddiq memang berarti benar atau jujur.'
+                    },
+                    {
+                        type: 'multiselect',
+                        badge: 'Mengumpulkan Bintang Kejujuran',
+                        prompt: 'Temukan dan pilih 3 perilaku JUJUR yang tersembunyi di desa ini!',
+                        hint: 'Pilih semua tindakan yang berkata apa adanya dan tidak menipu.',
+                        items: [
+                            { label: 'Mengembalikan uang kembalian yang lebih', icon: '💰', correct: true },
+                            { label: 'Menyontek jawaban teman saat ulangan', icon: '👀', correct: false },
+                            { label: 'Mengaku jika lupa mengerjakan PR', icon: '📖', correct: true },
+                            { label: 'Berbohong sakit agar tidak masuk sekolah', icon: '🎭', correct: false },
+                            { label: 'Mengatakan nilai ujian yang sebenarnya', icon: '📝', correct: true }
+                        ],
+                        explainRight: 'Luar biasa! Kamu berhasil mengumpulkan 3 bintang kejujuran.',
+                        explainWrong: 'Masih ada pilihan yang belum tepat. Pastikan kamu hanya memilih 3 perilaku yang benar-benar jujur!'
+                    },
+                    {
+                        type: 'choice',
+                        badge: 'Tebak Sikap',
+                        prompt: 'Saat menemukan pensil bagus di lantai kelas, sikap anak yang meneladani sifat Siddiq adalah ...',
+                        hint: 'Pensil itu bukan milik kita, jadi harus dikembalikan kepada pemiliknya.',
+                        options: [
+                            'A. Menyimpannya di dalam tas sendiri.',
+                            'B. Menyerahkannya kepada guru atau bertanya siapa pemiliknya.',
+                            'C. Mengaku bahwa pensil itu milik sendiri.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Tepat sekali! Mengembalikan barang temuan menunjukkan kejujuran hati.',
+                        explainWrong: 'Mengambil barang yang bukan milik kita tidak sesuai dengan sifat jujur. Coba lagi!'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Benar atau Salah',
+                        prompt: 'Berbohong sedikit agar dipuji teman termasuk contoh perilaku meneladani sifat Siddiq.',
+                        hint: 'Apakah Rasul pernah berbohong walaupun sedikit?',
+                        answer: false,
+                        explainRight: 'Benar! Pernyataan itu SALAH karena Rasul tidak pernah berbohong sedikit pun.',
+                        explainWrong: 'Hati-hati! Berbohong walaupun sedikit tetap tidak jujur dan bukan sifat Siddiq.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                key: 'amanah',
+                topicName: 'Sifat Wajib: Amanah (Dapat Dipercaya)',
+                title: 'Istana Amanah',
+                subtitle: 'Sifat Wajib Rasul: Amanah',
+                icon: '🏰',
+                // Posisi koordinat pin pada gambar peta 1.jpg (Istana gurun kanan bawah)
+                pos: { left: 75, top: 66 },
+                story: 'Penjaga Istana Amanah mempercayakan kunci peti harta kerajaan kepadamu! Buktikan bahwa kamu adalah penjelajah yang dapat dipercaya dengan menyelesaikan 5 ujian amanah.',
+                materialHtml: `
+                    <p><strong>Amanah</strong> artinya <strong>dapat dipercaya</strong> dan bertanggung jawab.</p>
+                    <p>Para Rasul selalu menjaga kepercayaan Allah SWT dengan sangat baik dan tidak pernah berkhianat.</p>
+                    <p><strong>Contoh perilaku amanah:</strong> menjaga barang titipan teman, melaksanakan jadwal piket kelas, dan menyampaikan pesan orang tua dengan baik.</p>
+                `,
+                narration: 'Materi Level 2, Sifat Wajib Rasul Amanah. Amanah artinya dapat dipercaya dan bertanggung jawab. Para Rasul selalu menjaga kepercayaan Allah dengan sebaik-baiknya. Contoh perilaku amanah adalah menjaga barang titipan teman, melaksanakan tugas piket kelas, dan menjaga rahasia kebaikan.',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="82" fill="#e0f2fe"/>
+                    <!-- Peti Harta Amanah -->
+                    <rect x="45" y="88" width="110" height="62" rx="10" fill="#d97706" stroke="#78350f" stroke-width="5"/>
+                    <path d="M45 92 Q100 50 155 92 Z" fill="#f59e0b" stroke="#78350f" stroke-width="5"/>
+                    <rect x="88" y="84" width="24" height="30" rx="5" fill="#fef08a" stroke="#78350f" stroke-width="4"/>
+                    <circle cx="100" cy="98" r="4.5" fill="#78350f"/>
+                    <text x="100" y="176" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="16" fill="#075985">AMANAH = DIPERCAYA</text>
+                </svg>`,
+                challenges: [
+                    {
+                        type: 'choice',
+                        badge: 'Menjaga Titipan',
+                        prompt: 'Teman menitipkan buku kepadamu sebelum pulang sekolah. Apa yang harus kamu lakukan?',
+                        hint: 'Orang yang amanah akan menjaga titipan dengan sebaik-baiknya.',
+                        options: [
+                            'A. Menjaganya dengan baik dan mengembalikannya saat diminta.',
+                            'B. Menghilangkannya dan tidak peduli.',
+                            'C. Mencoret-coret atau meminjamkannya ke orang lain tanpa izin.'
+                        ],
+                        answer: 0,
+                        explainRight: 'Benar! Menjaga barang titipan adalah bukti nyata sifat Amanah.',
+                        explainWrong: 'Barang titipan adalah kepercayaan yang harus dijaga, bukan dirusak atau dihilangkan.'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Benar atau Salah',
+                        prompt: 'Amanah berarti dapat dipercaya dalam menjalankan tugas dan menjaga titipan.',
+                        hint: 'Ingat makna Amanah di Istana Amanah.',
+                        answer: true,
+                        explainRight: 'Tepat! Amanah memang berarti dapat dipercaya.',
+                        explainWrong: 'Coba ingat lagi, Amanah artinya dapat dipercaya!'
+                    },
+                    {
+                        type: 'multiselect',
+                        badge: 'Buka Kunci Peti Istana',
+                        prompt: 'Pilih 3 tindakan yang mencerminkan sikap AMANAH untuk membuka peti kerajaan!',
+                        hint: 'Cari tindakan yang bertanggung jawab dan menjaga kepercayaan.',
+                        items: [
+                            { label: 'Melaksanakan tugas piket kelas dengan rajin', icon: '🧹', correct: true },
+                            { label: 'Menggunakan uang kas kelas untuk jajan pribadi', icon: '🍭', correct: false },
+                            { label: 'Menjaga kebersihan buku pinjaman perpustakaan', icon: '📚', correct: true },
+                            { label: 'Menyampaikan surat dari guru kepada orang tua', icon: '✉️', correct: true },
+                            { label: 'Meninggalkan tugas kelompok tanpa kabar', icon: '🏃', correct: false }
+                        ],
+                        explainRight: 'Kunci peti terbuka! Ketiga tindakan tersebut sangat amanah.',
+                        explainWrong: 'Peti belum terbuka. Pastikan hanya memilih 3 tindakan yang bertanggung jawab!'
+                    },
+                    {
+                        type: 'choice',
+                        badge: 'Situasi Sehari-hari',
+                        prompt: 'Ibu menitipkan uang untuk dibelikan sayur di warung. Sisa uang kembaliannya sebaiknya ...',
+                        hint: 'Uang itu adalah titipan dari Ibu.',
+                        options: [
+                            'A. Diambil diam-diam untuk membeli mainan.',
+                            'B. Dikembalikan semuanya kepada Ibu.',
+                            'C. Diberikan kepada orang asing.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Mantap! Mengembalikan seluruh uang kembalian adalah sikap amanah.',
+                        explainWrong: 'Mengambil uang titipan tanpa izin tidak mencerminkan sifat amanah.'
+                    },
+                    {
+                        type: 'match',
+                        badge: 'Mencari Pasangan Amanah',
+                        prompt: 'Pasangkan tugas di sebelah kiri dengan sikap AMANAH yang tepat di sebelah kanan!',
+                        hint: 'Klik atau seret kotak kiri ke pasangan yang sesuai di sebelah kanan.',
+                        pairs: [
+                            { left: 'Dipilih jadi ketua kelas', right: 'Memimpin teman dengan adil' },
+                            { left: 'Meminjam buku perpustakaan', right: 'Mengembalikan tepat waktu' },
+                            { left: 'Diberi pesan oleh guru', right: 'Menyampaikan kepada orang tua' }
+                        ],
+                        explainRight: 'Sempurna! Semua pasangan sikap amanah telah tersambung dengan benar.',
+                        explainWrong: 'Ada pasangan yang belum tepat. Yuk cek kembali!'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                key: 'tablig',
+                topicName: 'Sifat Wajib: Tablig (Menyampaikan)',
+                title: 'Menara Cahaya Tablig',
+                subtitle: 'Sifat Wajib Rasul: Tablig',
+                icon: '🗼',
+                // Posisi koordinat pin pada gambar peta 1.jpg (Menara tinggi tengah atas)
+                pos: { left: 50, top: 27 },
+                story: 'Dari puncak Menara Cahaya Tablig, pesan kebaikan harus dikirim ke seluruh penduduk kerajaan. Pilih jalur yang benar dan pastikan tidak ada pesan kebaikan yang disembunyikan!',
+                materialHtml: `
+                    <p><strong>Tablig</strong> artinya <strong>menyampaikan</strong>.</p>
+                    <p>Rasul bertugas menyampaikan seluruh wahyu dan ajaran Allah SWT kepada umat manusia tanpa menyembunyikannya sedikit pun.</p>
+                    <p><strong>Contoh perilaku tablig:</strong> menyampaikan pesan kebaikan, mengingatkan teman untuk salat, dan menyebarkan informasi yang benar serta bermanfaat.</p>
+                `,
+                narration: 'Materi Level 3, Sifat Wajib Rasul Tablig. Tablig artinya menyampaikan. Rasul bertugas menyampaikan wahyu Allah kepada umat manusia tanpa menyembunyikan sedikit pun. Kita dapat meneladaninya dengan menyampaikan pesan kebaikan, mengingatkan teman untuk beribadah, dan berbagi informasi yang benar.',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="82" fill="#d1fae5"/>
+                    <!-- Menara Mercusuar Cahaya -->
+                    <polygon points="75,155 86,66 114,66 125,155" fill="#0ea5e9" stroke="#0369a1" stroke-width="4"/>
+                    <rect x="80" y="50" width="40" height="20" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+                    <circle cx="100" cy="40" r="14" fill="#fef08a"/>
+                    <!-- Pancaran Cahaya -->
+                    <line x1="100" y1="15" x2="100" y2="23" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="72" y1="40" x2="80" y2="40" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="120" y1="40" x2="128" y2="40" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                    <text x="100" y="178" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="16" fill="#065f46">TABLIG = MENYAMPAIKAN</text>
+                </svg>`,
+                challenges: [
+                    {
+                        type: 'choice',
+                        badge: 'Mengantar Pesan Kebaikan',
+                        prompt: 'Ketika mengetahui informasi penting yang benar dan bermanfaat untuk teman sekelas, sikap yang baik adalah ...',
+                        hint: 'Meneladani sifat Tablig berarti menyampaikan hal yang benar dan bermanfaat.',
+                        options: [
+                            'A. Menyembunyikannya agar teman lain tidak tahu.',
+                            'B. Menyampaikan dengan benar dan bertanggung jawab.',
+                            'C. Mengubah isi pesan agar terdengar lucu.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Benar! Menyampaikan informasi benar dengan bertanggung jawab meneladani sifat Tablig.',
+                        explainWrong: 'Menyembunyikan atau mengubah isi pesan bertentangan dengan sifat Tablig.'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Benar atau Salah',
+                        prompt: 'Tugas utama Rasul yang berkaitan dengan sifat Tablig adalah menyampaikan wahyu Allah SWT kepada umat manusia.',
+                        hint: 'Ingat apa arti Tablig bagi para Rasul.',
+                        answer: true,
+                        explainRight: 'Betul sekali! Para Rasul menyampaikan seluruh wahyu Allah kepada umatnya.',
+                        explainWrong: 'Coba baca lagi: Tablig artinya menyampaikan wahyu Allah kepada umat manusia.'
+                    },
+                    {
+                        type: 'puzzle',
+                        badge: 'Puzzle Susun Kalimat',
+                        prompt: 'Susun potongan kata berikut agar menjadi kalimat tentang sifat Tablig yang benar!',
+                        hint: 'Mulai dengan kata "Tablig" lalu "artinya" ...',
+                        words: ['Tablig', 'artinya', 'menyampaikan', 'wahyu', 'Allah'],
+                        explainRight: 'Keren! "Tablig artinya menyampaikan wahyu Allah" adalah susunan yang tepat!',
+                        explainWrong: 'Urutan katanya masih kurang tepat. Yuk klik ulang sesuai urutan yang benar!'
+                    },
+                    {
+                        type: 'choice',
+                        badge: 'Pilih Jalur Kebaikan',
+                        prompt: 'Bel salat Dzuhur berjamaah di sekolah sudah berbunyi. Sikap yang mencerminkan sifat Tablig adalah ...',
+                        hint: 'Mengajak teman dalam kebaikan adalah contoh meneladani Tablig.',
+                        options: [
+                            'A. Mengajak teman dengan sopan untuk segera berwudu dan salat.',
+                            'B. Membiarkan teman terus bermain sampai waktu salat habis.',
+                            'C. Ikut bersembunyi di belakang kelas.'
+                        ],
+                        answer: 0,
+                        explainRight: 'Hebat! Mengajak teman berbuat kebaikan dengan sopan adalah teladan sifat Tablig.',
+                        explainWrong: 'Ayo pilih tindakan yang mengajak teman kepada kebaikan!'
+                    },
+                    {
+                        type: 'multiselect',
+                        badge: 'Saring Pesan Menara',
+                        prompt: 'Pilih 2 pesan kebaikan yang boleh disebarkan dari Menara Cahaya Tablig!',
+                        hint: 'Hindari berita bohong (hoaks) dan pilih pesan yang bermanfaat.',
+                        items: [
+                            { label: 'Pengumuman kerja bakti membersihkan sekolah', icon: '🌱', correct: true },
+                            { label: 'Kabar bohong yang membuat teman takut', icon: '🚫', correct: false },
+                            { label: 'Nasihat agar selalu menghormati guru dan orang tua', icon: '💖', correct: true },
+                            { label: 'Ejekan kepada teman yang berbeda kelas', icon: '😠', correct: false }
+                        ],
+                        explainRight: 'Bagus sekali! Pesan kebaikan berhasil dikirim ke seluruh kerajaan.',
+                        explainWrong: 'Pastikan kamu hanya memilih 2 pesan yang baik dan benar!'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                key: 'fatanah',
+                topicName: 'Sifat Wajib: Fatanah (Cerdas & Bijaksana)',
+                title: 'Pegunungan Kecerdasan',
+                subtitle: 'Sifat Wajib Rasul: Fatanah',
+                icon: '⛰️',
+                // Posisi koordinat pin pada gambar peta 1.jpg (Pegunungan salju kanan atas)
+                pos: { left: 80, top: 36 },
+                story: 'Angin dingin bertiup di Pegunungan Kecerdasan! Untuk mencapai puncak kebijaksanaan, kamu harus memecahkan teka-teki dan memilih solusi terbaik bagi setiap masalah.',
+                materialHtml: `
+                    <p><strong>Fatanah</strong> artinya <strong>cerdas dan bijaksana</strong>.</p>
+                    <p>Para Rasul dikaruniai kecerdasan luar biasa oleh Allah SWT untuk membimbing umat dan menyelesaikan berbagai masalah dengan bijak.</p>
+                    <p><strong>Contoh perilaku fatanah:</strong> rajin belajar, berpikir sebelum bertindak, dan menyelesaikan perselisihan dengan damai.</p>
+                `,
+                narration: 'Materi Level 4, Sifat Wajib Rasul Fatanah. Fatanah artinya cerdas dan bijaksana. Para Rasul memiliki kecerdasan tinggi untuk membimbing umat dan memecahkan masalah dengan damai. Kita meneladaninya dengan rajin belajar, berpikir kritis, dan bersikap bijaksana.',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="82" fill="#e0f2fe"/>
+                    <!-- Gunung & Buku Kecerdasan -->
+                    <polygon points="32,148 92,58 152,148" fill="#0284c7"/>
+                    <polygon points="72,88 92,58 112,88 100,96 92,86 84,96" fill="#ffffff"/>
+                    <polygon points="96,148 134,88 172,148" fill="#0369a1"/>
+                    <!-- Bintang Emas di Puncak -->
+                    <polygon points="92,26 97,40 112,40 100,48 104,62 92,54 80,62 84,48 72,40 87,40" fill="#f59e0b"/>
+                    <text x="100" y="176" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="16" fill="#075985">FATANAH = CERDAS</text>
+                </svg>`,
+                challenges: [
+                    {
+                        type: 'choice',
+                        badge: 'Solusi Bijaksana',
+                        prompt: 'Dua orang temanmu sedang berselisih paham di halaman sekolah. Apa tindakan bijaksana yang dapat kamu lakukan?',
+                        hint: 'Anak yang cerdas dan bijaksana (Fatanah) mencari jalan keluar yang damai.',
+                        options: [
+                            'A. Ikut bertengkar dan membela salah satu dengan marah.',
+                            'B. Membantu mereka berbicara baik-baik agar segera berdamai.',
+                            'C. Membiarkan masalah semakin besar dan menertawakannya.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Bijaksana sekali! Membantu teman berdamai adalah cerminan sifat Fatanah.',
+                        explainWrong: 'Ikut bertengkar atau menertawakan bukan solusi yang bijaksana. Coba lagi!'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Benar atau Salah',
+                        prompt: 'Fatanah artinya cerdas, pandai, dan bijaksana dalam mengambil keputusan.',
+                        hint: 'Ingat arti Fatanah di Pegunungan Kecerdasan.',
+                        answer: true,
+                        explainRight: 'Benar! Fatanah artinya cerdas dan bijaksana.',
+                        explainWrong: 'Fatanah memang berarti cerdas dan bijaksana.'
+                    },
+                    {
+                        type: 'puzzle',
+                        badge: 'Puzzle Langkah Bijak',
+                        prompt: 'Susun urutan langkah cerdas saat kamu menghadapi soal matematika yang sulit!',
+                        hint: 'Mulai dengan membaca soal dengan teliti terlebih dahulu.',
+                        words: ['Baca soal teliti', 'Pikirkan caranya', 'Tanya guru jika bingung', 'Berlatih lagi'],
+                        explainRight: 'Cerdas! Urutan belajar tersebut sangat tepat dan bijaksana.',
+                        explainWrong: 'Urutan langkahnya masih tertukar. Coba susun dari membaca soal terlebih dahulu!'
+                    },
+                    {
+                        type: 'choice',
+                        badge: 'Teka-teki Waktu',
+                        prompt: 'Besok ada ulangan PAI, tetapi teman mengajak bermain game sampai malam. Keputusan yang mencerminkan sifat Fatanah adalah ...',
+                        hint: 'Utamakan kewajiban belajar agar siap menghadapi ulangan besok.',
+                        options: [
+                            'A. Bermain game sampai larut malam tanpa belajar.',
+                            'B. Belajar terlebih dahulu, lalu istirahat cukup agar besok segar.',
+                            'C. Tidak usah masuk sekolah besok.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Mantap! Mengatur waktu belajar dan istirahat adalah tanda anak yang cerdas.',
+                        explainWrong: 'Bermain sampai larut membuat kita mengantuk saat ulangan. Pilih keputusan yang cerdas!'
+                    },
+                    {
+                        type: 'multiselect',
+                        badge: 'Pilih Ciri Anak Fatanah',
+                        prompt: 'Pilih 3 kebiasaan baik yang melatih sifat FATANAH (cerdas dan bijaksana)!',
+                        hint: 'Pilih kebiasaan yang menambah ilmu dan melatih cara berpikir baik.',
+                        items: [
+                            { label: 'Gemar membaca buku pelajaran dan cerita hikmah', icon: '📚', correct: true },
+                            { label: 'Berpikir dulu sebelum berbicara agar tidak menyakiti', icon: '🧠', correct: true },
+                            { label: 'Malas bertanya saat tidak paham pelajaran', icon: '😴', correct: false },
+                            { label: 'Mendengarkan penjelasan guru dengan saksama', icon: '👂', correct: true }
+                        ],
+                        explainRight: 'Luar biasa! Kamu telah mencapai puncak Pegunungan Kecerdasan!',
+                        explainWrong: 'Cek lagi ya, pilih 3 kebiasaan yang membuat kita semakin cerdas dan bijaksana.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                key: 'mustahil_jaiz',
+                topicName: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                title: 'Gua Bayangan & Taman Sifat Jaiz',
+                subtitle: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                icon: '🌋',
+                // Posisi koordinat pin pada gambar peta 1.jpg (Gua menyala tengah bawah)
+                pos: { left: 50, top: 77 },
+                story: 'Ini wilayah terakhir sebelum Gerbang Ilmu! Di Gua Bayangan kamu harus mengalahkan 4 Sifat Mustahil dengan lawannya, lalu berjalan ke Taman Sifat Jaiz untuk mengenal sifat kemanusiaan Rasul.',
+                materialHtml: `
+                    <p><strong>A. Sifat Mustahil Rasul</strong> (sifat yang tidak mungkin dimiliki Rasul):</p>
+                    <ul class="list-disc list-inside text-xs sm:text-sm space-y-0.5 ml-1">
+                        <li><strong>Kizib</strong> (Bohong) = lawan <em>Siddiq</em></li>
+                        <li><strong>Khianat</strong> (Tidak dapat dipercaya) = lawan <em>Amanah</em></li>
+                        <li><strong>Kitman</strong> (Menyembunyikan) = lawan <em>Tablig</em></li>
+                        <li><strong>Baladah</strong> (Bodoh) = lawan <em>Fatanah</em></li>
+                    </ul>
+                    <p class="pt-1"><strong>B. Sifat Jaiz Rasul</strong> disebut <strong>Aradul Basyariyah</strong>, yaitu sifat kemanusiaan yang boleh dimiliki Rasul, seperti <em>makan, minum, tidur, menikah, sakit ringan, sedih, dan senang</em>, tanpa mengurangi derajat kerasulannya.</p>
+                `,
+                narration: 'Materi Level 5, Sifat Mustahil dan Sifat Jaiz Rasul. Sifat mustahil adalah sifat yang tidak mungkin dimiliki Rasul, yaitu Kizib artinya bohong lawan Siddiq, Khianat artinya tidak dapat dipercaya lawan Amanah, Kitman artinya menyembunyikan lawan Tablig, dan Baladah artinya bodoh lawan Fatanah. Sedangkan sifat jaiz Rasul disebut Aradul Basyariyah, yaitu sifat kemanusiaan seperti makan, minum, tidur, sedih, senang, dan sakit ringan, tanpa mengurangi derajat kerasulannya.',
+                svg: `<svg viewBox="0 0 200 200" class="w-full h-full">
+                    <circle cx="100" cy="100" r="82" fill="#fef3c7"/>
+                    <!-- Sisi Gua Bayangan (Kiri) & Taman Sifat Jaiz (Kanan) -->
+                    <path d="M25 145 Q60 55 100 145 Z" fill="#475569"/>
+                    <path d="M45 145 Q62 95 80 145 Z" fill="#f97316"/>
+                    <circle cx="138" cy="112" r="32" fill="#10b981"/>
+                    <rect x="132" y="132" width="12" height="22" fill="#92400e"/>
+                    <circle cx="152" cy="65" r="14" fill="#fbbf24"/>
+                    <text x="100" y="176" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="14" fill="#065f46">MUSTAHIL & JAIZ</text>
+                </svg>`,
+                challenges: [
+                    {
+                        type: 'match',
+                        badge: 'Gua Bayangan • Drag & Drop / Pasangkan',
+                        prompt: 'Pasangkan 4 Sifat Mustahil Rasul dengan Sifat Wajib yang merupakan LAWANNYA!',
+                        hint: 'Kizib lawan Siddiq, Khianat lawan Amanah, Kitman lawan Tablig, Baladah lawan Fatanah.',
+                        pairs: [
+                            { left: 'Kizib (Mustahil)', right: 'Siddiq (Wajib)' },
+                            { left: 'Khianat (Mustahil)', right: 'Amanah (Wajib)' },
+                            { left: 'Kitman (Mustahil)', right: 'Tablig (Wajib)' },
+                            { left: 'Baladah (Mustahil)', right: 'Fatanah (Wajib)' }
+                        ],
+                        explainRight: 'Luar biasa! Bayangan sifat mustahil berhasil dikalahkan dengan cahaya sifat wajib!',
+                        explainWrong: 'Masih ada pasangan yang tertukar. Ingat lagi 4 pasangan sifat wajib dan mustahil!'
+                    },
+                    {
+                        type: 'match',
+                        badge: 'Gua Bayangan • Pasangkan Arti',
+                        prompt: 'Pasangkan setiap istilah Sifat Mustahil Rasul dengan ARTINYA yang tepat!',
+                        hint: 'Kizib = Bohong, Khianat = Tidak dapat dipercaya, Kitman = Menyembunyikan, Baladah = Bodoh.',
+                        pairs: [
+                            { left: 'Kizib', right: 'Bohong / Dusta' },
+                            { left: 'Khianat', right: 'Tidak dapat dipercaya' },
+                            { left: 'Kitman', right: 'Menyembunyikan wahyu' },
+                            { left: 'Baladah', right: 'Bodoh' }
+                        ],
+                        explainRight: 'Sempurna! Kamu hafal semua arti sifat mustahil Rasul!',
+                        explainWrong: 'Ada arti yang belum sesuai. Coba periksa kembali!'
+                    },
+                    {
+                        type: 'multiselect',
+                        badge: 'Taman Sifat Jaiz • Tebak Gambar',
+                        prompt: 'Pilih 4 gambar/kartu yang menunjukkan contoh SIFAT JAIZ (Aradul Basyariyah) bagi Rasul!',
+                        hint: 'Sifat jaiz adalah sifat kemanusiaan biasa yang tidak mengurangi derajat kerasulan.',
+                        items: [
+                            { label: 'Makan dan minum', icon: '🍽️', correct: true },
+                            { label: 'Tidur saat lelah', icon: '🛌', correct: true },
+                            { label: 'Berbohong kepada umat', icon: '❌', correct: false },
+                            { label: 'Merasa sedih atau senang', icon: '💧', correct: true },
+                            { label: 'Mengalami sakit ringan', icon: '🤒', correct: true },
+                            { label: 'Menyembunyikan wahyu', icon: '🙈', correct: false }
+                        ],
+                        explainRight: 'Hebat! Semua contoh sifat kemanusiaan (Aradul Basyariyah) berhasil dikelompokkan!',
+                        explainWrong: 'Ingat, berbohong dan menyembunyikan wahyu adalah sifat MUSTAHIL, bukan sifat jaiz. Pilih 4 sifat kemanusiaan saja!'
+                    },
+                    {
+                        type: 'choice',
+                        badge: 'Taman Sifat Jaiz • Pilihan Ganda',
+                        prompt: 'Sifat jaiz bagi Rasul disebut "Aradul Basyariyah", yang artinya adalah ...',
+                        hint: 'Basyar artinya manusia. Jadi sifat yang biasa dimiliki oleh manusia.',
+                        options: [
+                            'A. Sifat yang tidak mungkin dimiliki Rasul.',
+                            'B. Sifat kemanusiaan yang boleh dimiliki Rasul tanpa mengurangi derajat kerasulannya.',
+                            'C. Sifat yang hanya dimiliki oleh malaikat.'
+                        ],
+                        answer: 1,
+                        explainRight: 'Tepat sekali! Aradul Basyariyah adalah sifat kemanusiaan yang dimiliki Rasul.',
+                        explainWrong: 'Bukan itu ya. Aradul Basyariyah adalah sifat kemanusiaan yang boleh dimiliki Rasul.'
+                    },
+                    {
+                        type: 'truefalse',
+                        badge: 'Taman Sifat Jaiz • Benar atau Salah',
+                        prompt: 'Ketika Rasul merasa lapar, haus, atau sakit ringan, hal itu mengurangi derajat kerasulannya.',
+                        hint: 'Apakah sifat kemanusiaan mengurangi kemuliaan para Rasul?',
+                        answer: false,
+                        explainRight: 'Benar! Pernyataan itu SALAH karena sifat jaiz sama sekali tidak mengurangi derajat kerasulan.',
+                        explainWrong: 'Kurang tepat. Sifat jaiz Rasul TIDAK mengurangi derajat kerasulannya.'
+                    }
+                ]
+            }
+        ];
+
+        /* 10 Soal Campuran untuk Final Boss: Penjaga Gerbang Ilmu */
+        const BOSS_QUESTIONS = [
+            {
+                topic: 'Sifat Wajib: Siddiq (Jujur)',
+                q: 'Sifat wajib Rasul yang berarti benar atau jujur dalam perkataan dan perbuatan adalah ...',
+                options: ['A. Amanah', 'B. Siddiq', 'C. Tablig', 'D. Fatanah'],
+                answer: 1,
+                explain: 'Siddiq artinya benar atau jujur.'
+            },
+            {
+                topic: 'Sifat Wajib: Amanah (Dapat Dipercaya)',
+                q: 'Dina dititipi kunci lemari kelas oleh ibu guru dan menjaganya dengan baik. Dina meneladani sifat ...',
+                options: ['A. Amanah', 'B. Kizib', 'C. Kitman', 'D. Baladah'],
+                answer: 0,
+                explain: 'Menjaga titipan dengan baik adalah contoh sifat Amanah.'
+            },
+            {
+                topic: 'Sifat Wajib: Tablig (Menyampaikan)',
+                q: 'Rasul selalu menyampaikan wahyu Allah kepada umatnya. Sifat wajib ini disebut ...',
+                options: ['A. Fatanah', 'B. Siddiq', 'C. Tablig', 'D. Amanah'],
+                answer: 2,
+                explain: 'Tablig artinya menyampaikan wahyu Allah.'
+            },
+            {
+                topic: 'Sifat Wajib: Fatanah (Cerdas & Bijaksana)',
+                q: 'Arti dari sifat wajib Rasul "Fatanah" adalah ...',
+                options: ['A. Jujur', 'B. Dapat dipercaya', 'C. Menyampaikan', 'D. Cerdas dan bijaksana'],
+                answer: 3,
+                explain: 'Fatanah artinya cerdas dan bijaksana.'
+            },
+            {
+                topic: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                q: 'Lawan dari sifat wajib Siddiq (jujur) adalah sifat mustahil ...',
+                options: ['A. Kizib (bohong)', 'B. Khianat', 'C. Kitman', 'D. Baladah'],
+                answer: 0,
+                explain: 'Kizib artinya bohong, yang merupakan lawan dari Siddiq.'
+            },
+            {
+                topic: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                q: 'Sifat mustahil "Kitman" memiliki arti ...',
+                options: ['A. Bodoh', 'B. Menyembunyikan wahyu', 'C. Tidak dapat dipercaya', 'D. Bohong'],
+                answer: 1,
+                explain: 'Kitman artinya menyembunyikan wahyu, lawan dari Tablig.'
+            },
+            {
+                topic: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                q: 'Pasangan sifat wajib dan sifat mustahil yang BENAR adalah ...',
+                options: ['A. Amanah >< Baladah', 'B. Fatanah >< Khianat', 'C. Tablig >< Kitman', 'D. Siddiq >< Kitman'],
+                answer: 2,
+                explain: 'Tablig (menyampaikan) berlawanan dengan Kitman (menyembunyikan).'
+            },
+            {
+                topic: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                q: 'Sifat mustahil "Baladah" artinya bodoh. Lawannya adalah sifat wajib ...',
+                options: ['A. Siddiq', 'B. Amanah', 'C. Tablig', 'D. Fatanah'],
+                answer: 3,
+                explain: 'Baladah (bodoh) adalah lawan dari Fatanah (cerdas).'
+            },
+            {
+                topic: 'Sifat Mustahil & Sifat Jaiz Rasul',
+                q: 'Berikut ini yang merupakan contoh sifat JAIZ (Aradul Basyariyah) bagi Rasul adalah ...',
+                options: ['A. Makan, minum, dan tidur', 'B. Berbohong', 'C. Berkhianat', 'D. Menyembunyikan wahyu'],
+                answer: 0,
+                explain: 'Makan, minum, dan tidur adalah sifat kemanusiaan (sifat jaiz Rasul).'
+            },
+            {
+                topic: 'Sifat Wajib: Fatanah (Cerdas & Bijaksana)',
+                q: 'Ketika melihat dua teman bertengkar di sekolah, sikap meneladani akhlak Rasul yang paling tepat adalah ...',
+                options: ['A. Ikut mengejek salah satunya', 'B. Merekamnya lalu tertawa', 'C. Melerai dan membantu mereka berdamai', 'D. Membiarkan saja'],
+                answer: 2,
+                explain: 'Melerai dan mendamaikan teman mencerminkan kebijaksanaan (Fatanah) dan akhlak mulia Rasul.'
+            }
+        ];
+
+        /* =========================================================
+           4. MANAJEMEN DATA & PENYIMPANAN (LOCALSTORAGE)
+           ========================================================= */
+        const STORAGE_RECORDS = 'kerajaan_teladan_rasul_records_v1';
+        const STORAGE_ACTIVE = 'kerajaan_teladan_rasul_active_v1';
+
+        const Store = {
+            player: null,
+
+            initMockRecords() {
+                if (!localStorage.getItem(STORAGE_RECORDS)) {
+                    const samples = [
+                        {
+                            id: 'sample-1', name: 'Aisyah Rahma', kelas: '4A',
+                            date: new Date().toLocaleDateString('id-ID'),
+                            levelScores: { 1: 100, 2: 100, 3: 100, 4: 80, 5: 100 },
+                            bossScore: 90, finalScore: 95, totalStars: 25,
+                            wrongByTopic: { 'Sifat Wajib: Fatanah (Cerdas & Bijaksana)': 1 }
+                        },
+                        {
+                            id: 'sample-2', name: 'Muhammad Rizki', kelas: '4B',
+                            date: new Date().toLocaleDateString('id-ID'),
+                            levelScores: { 1: 100, 2: 80, 3: 80, 4: 80, 5: 80 },
+                            bossScore: 80, finalScore: 83, totalStars: 23,
+                            wrongByTopic: { 'Sifat Mustahil & Sifat Jaiz Rasul': 2, 'Sifat Wajib: Tablig (Menyampaikan)': 1 }
+                        },
+                        {
+                            id: 'sample-3', name: 'Nadia Putri', kelas: '4C',
+                            date: new Date().toLocaleDateString('id-ID'),
+                            levelScores: { 1: 80, 2: 80, 3: 60, 4: 80, 5: 60 },
+                            bossScore: 70, finalScore: 72, totalStars: 20,
+                            wrongByTopic: { 'Sifat Mustahil & Sifat Jaiz Rasul': 3 }
+                        }
+                    ];
+                    localStorage.setItem(STORAGE_RECORDS, JSON.stringify(samples));
+                }
+            },
+
+            getRecords() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_RECORDS) || '[]');
+                } catch {
+                    return [];
+                }
+            },
+
+            savePlayerProgress() {
+                if (!this.player) return;
+                localStorage.setItem(STORAGE_ACTIVE, JSON.stringify(this.player));
+
+                // Hitung nilai akhir & simpan ke rekap guru
+                const scores = [1, 2, 3, 4, 5].map(i => this.player.levelScores[i] || 0);
+                const completedCount = scores.filter(s => s > 0).length + (this.player.bossScore !== null ? 1 : 0);
+                const sumAll = scores.reduce((a, b) => a + b, 0) + (this.player.bossScore || 0);
+                const finalScore = completedCount > 0 ? Math.round(sumAll / (this.player.bossScore !== null ? 6 : Math.max(1, completedCount))) : 0;
+                const totalStars = [1, 2, 3, 4, 5].reduce((sum, i) => sum + (this.player.levelStars[i] || 0), 0);
+
+                this.player.finalScore = finalScore;
+                this.player.totalStars = totalStars;
+                this.player.date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+                const records = this.getRecords();
+                const idx = records.findIndex(r => r.id === this.player.id);
+                const snapshot = { ...this.player };
+                if (idx >= 0) records[idx] = snapshot;
+                else records.unshift(snapshot);
+                localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
+                App.updateTopbar();
+            },
+
+            getSavedActive() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_ACTIVE) || 'null');
+                } catch {
+                    return null;
+                }
+            },
+
+            recordWrong(topicName) {
+                if (!this.player) return;
+                if (!this.player.wrongByTopic) this.player.wrongByTopic = {};
+                this.player.wrongByTopic[topicName] = (this.player.wrongByTopic[topicName] || 0) + 1;
+            },
+
+            getPredicate(score) {
+                if (score >= 90) return 'Penjelajah Teladan Rasul';
+                if (score >= 80) return 'Sahabat Kebaikan';
+                if (score >= 70) return 'Penjelajah Hebat';
+                return 'Terus Berlatih dan Jangan Menyerah';
+            }
+        };
+
+        /* =========================================================
+           5. PENGATUR NAVIGASI UTAMA (APP)
+           ========================================================= */
+        const App = {
+            currentScreen: 'screen-welcome',
+
+            init() {
+                Store.initMockRecords();
+                const saved = Store.getSavedActive();
+                if (saved && saved.name) {
+                    document.getElementById('resume-name').textContent = `${saved.name} (${saved.kelas})`;
+                    document.getElementById('resume-box').classList.remove('hidden');
+                }
+            },
+
+            showScreen(id) {
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+                ['screen-welcome', 'screen-map', 'screen-level', 'screen-boss', 'screen-result', 'screen-teacher']
+                    .forEach(s => document.getElementById(s).classList.add('hidden'));
+                document.getElementById(id).classList.remove('hidden');
+                this.currentScreen = id;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            selectClass(kelas) {
+                SoundFX.playClick();
+                document.getElementById('input-class').value = kelas;
+                document.querySelectorAll('.class-btn').forEach(btn => {
+                    if (btn.dataset.kelas === kelas) {
+                        btn.className = 'class-btn btn-3d btn-emerald py-3 rounded-2xl font-display font-bold text-lg';
+                    } else {
+                        btn.className = 'class-btn btn-3d btn-white py-3 rounded-2xl font-display font-bold text-lg';
+                    }
+                });
+            },
+
+            startAdventure(e) {
+                e.preventDefault();
+                SoundFX.init();
+                SoundFX.playWin();
+                const name = document.getElementById('input-name').value.trim();
+                const kelas = document.getElementById('input-class').value;
+                if (!name) return;
+
+                Store.player = {
+                    id: 'siswa-' + Date.now(),
+                    name,
+                    kelas,
+                    unlockedLevel: 1,
+                    levelScores: {},
+                    levelStars: {},
+                    bossScore: null,
+                    bossPassed: false,
+                    finalScore: 0,
+                    totalStars: 0,
+                    wrongByTopic: {},
+                    date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+                };
+                Store.savePlayerProgress();
+                this.backToMap();
+            },
+
+            resumeSavedPlayer() {
+                SoundFX.init();
+                SoundFX.playClick();
+                const saved = Store.getSavedActive();
+                if (saved) {
+                    Store.player = saved;
+                    this.updateTopbar();
+                    this.backToMap();
+                }
+            },
+
+            updateTopbar() {
+                const p = Store.player;
+                if (!p) return;
+                document.getElementById('topbar-player').classList.remove('hidden');
+                document.getElementById('topbar-name').textContent = p.name;
+                document.getElementById('topbar-class').textContent = p.kelas;
+                document.getElementById('topbar-stars').textContent = p.totalStars || 0;
+            },
+
+            backToMap() {
+                SoundFX.playClick();
+                MapUI.render();
+                this.showScreen('screen-map');
+            },
+
+            goHomeConfirm() {
+                if (this.currentScreen === 'screen-welcome') return;
+                UI.confirm('Kembali ke Halaman Awal?', 'Progres petualanganmu tetap tersimpan dengan aman.', '🏠', () => {
+                    this.showScreen('screen-welcome');
+                });
+            },
+
+            showResultScreen() {
+                SoundFX.playWin();
+                ResultUI.render();
+                this.showScreen('screen-result');
+            },
+
+            playAgain() {
+                UI.confirm('Mulai Petualangan Baru?', 'Kamu akan kembali ke halaman identitas untuk bermain lagi dari awal.', '🔄', () => {
+                    this.showScreen('screen-welcome');
+                });
+            }
+        };
+
+        /* =========================================================
+           6. RENDERER PETA PETUALANGAN (GAMBAR 1.JPG + PIN INTERAKTIF)
+           ========================================================= */
+        const MapUI = {
+            handleImageError() {
+                const img = document.getElementById('map-bg-img');
+                const svg = document.getElementById('map-svg-fallback');
+                if (img) img.classList.add('hidden');
+                if (svg) svg.classList.remove('hidden');
+            },
+
+            loadCustomMapImage(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                const img = document.getElementById('map-bg-img');
+                const svg = document.getElementById('map-svg-fallback');
+                img.src = url;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+            },
+
+            render() {
+                const p = Store.player;
+                if (!p) return;
+
+                document.getElementById('map-total-stars').textContent = p.totalStars || 0;
+                document.getElementById('map-avg-score').textContent = p.finalScore || 0;
+
+                const btnResult = document.getElementById('btn-view-final-result');
+                if (p.bossPassed) btnResult.classList.remove('hidden');
+                else btnResult.classList.add('hidden');
+
+                const pinsContainer = document.getElementById('map-pins-container');
+                const cardsContainer = document.getElementById('map-cards-list');
+                pinsContainer.innerHTML = '';
+                cardsContainer.innerHTML = '';
+
+                // Render 5 Level Wilayah
+                LEVELS.forEach(lvl => {
+                    const unlocked = lvl.id <= p.unlockedLevel;
+                    const completed = (p.levelScores[lvl.id] || 0) > 0;
+                    const isCurrent = lvl.id === p.unlockedLevel && !completed;
+                    const stars = p.levelStars[lvl.id] || 0;
+
+                    // Pin di atas Peta 1.jpg
+                    const pin = document.createElement('button');
+                    pin.className = `map-pin flex flex-col items-center focus:outline-none ${unlocked ? 'cursor-pointer' : 'cursor-not-allowed opacity-85'}`;
+                    pin.style.left = lvl.pos.left + '%';
+                    pin.style.top = lvl.pos.top + '%';
+
+                    const badgeColor = completed
+                        ? 'from-emerald-400 to-emerald-600 border-amber-300'
+                        : unlocked
+                            ? 'from-amber-400 to-amber-600 border-white pin-active'
+                            : 'from-slate-400 to-slate-600 border-slate-200';
+
+                    pin.innerHTML = `
+                        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b ${badgeColor} border-4 shadow-xl flex items-center justify-center text-lg sm:text-2xl relative">
+                            <span>${unlocked ? lvl.icon : '🔒'}</span>
+                            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white text-emerald-900 font-display font-bold text-xs flex items-center justify-center shadow border border-emerald-200">${lvl.id}</span>
+                        </div>
+                        <div class="mt-1 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-lg shadow-md border border-emerald-200 text-[10px] sm:text-xs font-extrabold text-emerald-950 whitespace-nowrap max-w-[120px] sm:max-w-none truncate">
+                            ${lvl.title}
+                        </div>
+                        ${completed ? `<div class="text-[10px] bg-amber-400 text-amber-950 font-bold px-1.5 rounded-full shadow">⭐ ${stars}/5</div>` : ''}
+                    `;
+                    pin.onclick = () => {
+                        if (unlocked) LevelEngine.open(lvl.id);
+                        else UI.alert('Wilayah Masih Terkunci', `Selesaikan Level ${lvl.id - 1} terlebih dahulu untuk membuka ${lvl.title}!`, '🔒');
+                    };
+                    pinsContainer.appendChild(pin);
+
+                    // Kartu akses cepat di bawah peta
+                    const card = document.createElement('div');
+                    card.className = `card-3d rounded-2xl p-4 flex items-center justify-between gap-3 transition ${unlocked ? 'hover:-translate-y-0.5 cursor-pointer' : 'opacity-70 bg-slate-100'}`;
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center text-2xl ${completed ? 'bg-emerald-100' : unlocked ? 'bg-amber-100' : 'bg-slate-200'}">
+                                ${unlocked ? lvl.icon : '🔒'}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-extrabold text-emerald-600 uppercase">Level ${lvl.id} • ${completed ? `Skor ${p.levelScores[lvl.id]}` : unlocked ? 'Siap Dimainkan' : 'Terkunci'}</div>
+                                <div class="font-display font-bold text-slate-900 text-sm sm:text-base truncate">${lvl.title}</div>
+                                <div class="text-xs text-slate-500 font-semibold truncate">${lvl.subtitle}</div>
+                            </div>
+                        </div>
+                        <button class="btn-3d ${completed ? 'btn-sky' : unlocked ? 'btn-emerald' : 'btn-white'} px-3.5 py-2 rounded-xl text-xs font-bold flex-shrink-0">
+                            ${completed ? 'Main Lagi' : unlocked ? 'Mulai' : '🔒'}
+                        </button>
+                    `;
+                    card.onclick = () => {
+                        if (unlocked) LevelEngine.open(lvl.id);
+                        else UI.alert('Wilayah Masih Terkunci', `Selesaikan Level ${lvl.id - 1} terlebih dahulu ya!`, '🔒');
+                    };
+                    cardsContainer.appendChild(card);
+                });
+
+                // Render Pin & Kartu Final Boss (Tebing Melayang Kiri Atas di 1.jpg)
+                const bossUnlocked = p.unlockedLevel >= 6;
+                const bossPin = document.createElement('button');
+                bossPin.className = `map-pin flex flex-col items-center focus:outline-none ${bossUnlocked ? 'cursor-pointer' : 'cursor-not-allowed opacity-85'}`;
+                bossPin.style.left = '24%';
+                bossPin.style.top = '24%';
+                bossPin.innerHTML = `
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b ${p.bossPassed ? 'from-emerald-400 to-emerald-600 border-amber-300' : bossUnlocked ? 'from-rose-500 to-amber-500 border-yellow-200 pin-active' : 'from-slate-500 to-slate-700 border-slate-300'} border-4 shadow-2xl flex items-center justify-center text-xl sm:text-3xl">
+                        <span>${bossUnlocked ? '⛩️' : '🔒'}</span>
+                    </div>
+                    <div class="mt-1 bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-lg shadow-md border border-white text-[10px] sm:text-xs font-extrabold whitespace-nowrap">
+                        FINAL BOSS: Gerbang Ilmu
+                    </div>
+                `;
+                bossPin.onclick = () => {
+                    if (bossUnlocked) BossEngine.start();
+                    else UI.alert('Gerbang Ilmu Terkunci', 'Selesaikan seluruh Level 1 sampai Level 5 untuk menghadapi Penjaga Gerbang Ilmu!', '⛩️');
+                };
+                pinsContainer.appendChild(bossPin);
+
+                // Kartu Final Boss
+                const bossCard = document.createElement('div');
+                bossCard.className = `card-3d rounded-2xl p-4 flex items-center justify-between gap-3 border-amber-300 ${bossUnlocked ? 'bg-gradient-to-r from-amber-50 to-emerald-50 cursor-pointer hover:-translate-y-0.5' : 'opacity-75 bg-slate-100'}`;
+                bossCard.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center text-2xl ${bossUnlocked ? 'bg-amber-200' : 'bg-slate-200'}">
+                            ${bossUnlocked ? '⛩️' : '🔒'}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-extrabold text-amber-700 uppercase">Final Boss • 10 Soal</div>
+                            <div class="font-display font-bold text-slate-900 text-sm sm:text-base truncate">Penjaga Gerbang Ilmu</div>
+                            <div class="text-xs text-slate-600 font-semibold truncate">${p.bossPassed ? `Lulus (Skor ${p.bossScore})` : bossUnlocked ? 'Minimal 7 benar untuk lulus' : 'Selesaikan 5 Level dulu'}</div>
+                        </div>
+                    </div>
+                    <button class="btn-3d ${bossUnlocked ? 'btn-gold' : 'btn-white'} px-3.5 py-2 rounded-xl text-xs font-bold flex-shrink-0">
+                        ${p.bossPassed ? 'Ulangi' : bossUnlocked ? 'Tantang!' : '🔒'}
+                    </button>
+                `;
+                bossCard.onclick = () => {
+                    if (bossUnlocked) BossEngine.start();
+                    else UI.alert('Gerbang Ilmu Terkunci', 'Selesaikan seluruh Level 1 sampai Level 5 terlebih dahulu ya!', '⛩️');
+                };
+                cardsContainer.appendChild(bossCard);
+            }
+        };
+
+        /* =========================================================
+           7. MESIN LEVEL INTERAKTIF (5 BENTUK PERMAINAN BERBEDA)
+           ========================================================= */
+        const LevelEngine = {
+            level: null,
+            qIndex: 0,
+            score: 0,
+            stars: 0,
+            answeredCorrectly: false,
+            firstTryFailed: false,
+            // State khusus untuk mekanik Drag-Drop/Match, Multi-select, dan Puzzle
+            selectedMulti: new Set(),
+            matchSelectedLeft: null,
+            matchedPairs: {},
+            puzzlePicked: [],
+
+            open(levelId) {
+                SoundFX.playClick();
+                this.level = LEVELS.find(l => l.id === levelId);
+                this.qIndex = 0;
+                this.score = 0;
+                this.stars = 0;
+
+                document.getElementById('lvl-badge').textContent = `LEVEL ${this.level.id} • ${this.level.subtitle}`;
+                document.getElementById('lvl-title').textContent = this.level.title;
+                document.getElementById('lvl-score-display').textContent = '0';
+                document.getElementById('lvl-story').textContent = this.level.story;
+                document.getElementById('lvl-material-content').innerHTML = this.level.materialHtml;
+                document.getElementById('lvl-illustration').innerHTML = this.level.svg;
+
+                this.openMaterialView();
+                App.showScreen('screen-level');
+            },
+
+            openMaterialView() {
+                document.getElementById('lvl-phase-material').classList.remove('hidden');
+                document.getElementById('lvl-phase-challenge').classList.add('hidden');
+                document.getElementById('lvl-phase-complete').classList.add('hidden');
+                document.getElementById('btn-review-material').classList.add('hidden');
+            },
+
+            narrateMaterial() {
+                SoundFX.playClick();
+                SoundFX.speak(this.level.narration);
+            },
+
+            startChallenges() {
+                SoundFX.playClick();
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+                document.getElementById('lvl-phase-material').classList.add('hidden');
+                document.getElementById('lvl-phase-complete').classList.add('hidden');
+                document.getElementById('lvl-phase-challenge').classList.remove('hidden');
+                document.getElementById('btn-review-material').classList.remove('hidden');
+                this.renderQuestion();
+            },
+
+            renderQuestion() {
+                const q = this.level.challenges[this.qIndex];
+                this.answeredCorrectly = false;
+                this.firstTryFailed = false;
+
+                document.getElementById('q-current').textContent = this.qIndex + 1;
+                document.getElementById('q-total').textContent = this.level.challenges.length;
+                document.getElementById('q-progress-bar').style.width = ((this.qIndex + 1) / this.level.challenges.length * 100) + '%';
+                document.getElementById('q-type-badge').textContent = q.badge;
+                document.getElementById('q-prompt').textContent = q.prompt;
+                document.getElementById('q-hint-box').classList.add('hidden');
+                document.getElementById('q-feedback').classList.add('hidden');
+
+                const area = document.getElementById('q-interactive-area');
+                area.innerHTML = '';
+
+                if (q.type === 'choice') this.renderChoice(q, area);
+                else if (q.type === 'truefalse') this.renderTrueFalse(q, area);
+                else if (q.type === 'multiselect') this.renderMultiSelect(q, area);
+                else if (q.type === 'match') this.renderMatch(q, area);
+                else if (q.type === 'puzzle') this.renderPuzzle(q, area);
+            },
+
+            showHint() {
+                SoundFX.playClick();
+                const q = this.level.challenges[this.qIndex];
+                document.getElementById('q-hint-text').textContent = q.hint;
+                document.getElementById('q-hint-box').classList.remove('hidden');
+            },
+
+            /* --- Mekanik 1: Pilihan Ganda / Tindakan Tepat --- */
+            renderChoice(q, area) {
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'w-full text-left btn-3d btn-white p-4 rounded-2xl font-bold text-sm sm:text-base hover:bg-emerald-50 flex items-center gap-3';
+                    btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 font-display flex items-center justify-center flex-shrink-0">${['A','B','C','D'][idx]}</span><span>${opt.replace(/^[A-D]\.\s*/, '')}</span>`;
+                    btn.onclick = () => {
+                        if (this.answeredCorrectly) return;
+                        this.evaluate(idx === q.answer, q);
+                    };
+                    area.appendChild(btn);
+                });
+            },
+
+            /* --- Mekanik 2: Benar atau Salah --- */
+            renderTrueFalse(q, area) {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-4';
+
+                const btnTrue = document.createElement('button');
+                btnTrue.className = 'btn-3d btn-emerald py-6 rounded-3xl font-display font-bold text-xl sm:text-2xl flex flex-col items-center gap-1';
+                btnTrue.innerHTML = '<span class="text-4xl">✅</span><span>BENAR</span>';
+                btnTrue.onclick = () => { if (!this.answeredCorrectly) this.evaluate(q.answer === true, q); };
+
+                const btnFalse = document.createElement('button');
+                btnFalse.className = 'btn-3d btn-gold py-6 rounded-3xl font-display font-bold text-xl sm:text-2xl flex flex-col items-center gap-1';
+                btnFalse.innerHTML = '<span class="text-4xl">❌</span><span>SALAH</span>';
+                btnFalse.onclick = () => { if (!this.answeredCorrectly) this.evaluate(q.answer === false, q); };
+
+                grid.appendChild(btnTrue);
+                grid.appendChild(btnFalse);
+                area.appendChild(grid);
+            },
+
+            /* --- Mekanik 3: Multi-Pilih / Tebak Gambar / Benda Tersembunyi --- */
+            renderMultiSelect(q, area) {
+                this.selectedMulti = new Set();
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+                q.items.forEach((item, idx) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'p-4 rounded-2xl border-3 border-2 border-slate-200 bg-white hover:border-sky-400 transition flex items-center gap-3 text-left font-bold text-sm sm:text-base shadow-sm';
+                    card.innerHTML = `
+                        <span class="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center text-2xl flex-shrink-0">${item.icon}</span>
+                        <span class="flex-1">${item.label}</span>
+                        <span class="check-mark text-xl opacity-25">⭕</span>
+                    `;
+                    card.onclick = () => {
+                        if (this.answeredCorrectly) return;
+                        SoundFX.playClick();
+                        if (this.selectedMulti.has(idx)) {
+                            this.selectedMulti.delete(idx);
+                            card.classList.remove('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+                            card.querySelector('.check-mark').textContent = '⭕';
+                            card.querySelector('.check-mark').classList.add('opacity-25');
+                        } else {
+                            this.selectedMulti.add(idx);
+                            card.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-2', 'ring-emerald-300');
+                            card.querySelector('.check-mark').textContent = '✅';
+                            card.querySelector('.check-mark').classList.remove('opacity-25');
+                        }
+                    };
+                    grid.appendChild(card);
+                });
+
+                const submitBtn = document.createElement('button');
+                submitBtn.className = 'w-full btn-3d btn-emerald py-3.5 rounded-2xl font-display font-bold text-lg mt-3';
+                submitBtn.textContent = '✨ Periksa Pilihan Saya';
+                submitBtn.onclick = () => {
+                    if (this.answeredCorrectly) return;
+                    const expected = q.items.map((it, i) => it.correct ? i : -1).filter(i => i >= 0);
+                    const isExact = expected.length === this.selectedMulti.size && expected.every(i => this.selectedMulti.has(i));
+                    this.evaluate(isExact, q);
+                };
+
+                area.appendChild(grid);
+                area.appendChild(submitBtn);
+            },
+
+            /* --- Mekanik 4: Drag & Drop + Tap-to-Match (Ramah Mouse & Layar Sentuh) --- */
+            renderMatch(q, area) {
+                this.matchSelectedLeft = null;
+                this.matchedPairs = {};
+
+                const info = document.createElement('p');
+                info.className = 'text-xs font-bold text-sky-700 bg-sky-50 px-3 py-2 rounded-xl';
+                info.textContent = '💡 Cara bermain: Seret (Drag & Drop) kartu kiri ke kotak kanan, ATAU klik kartu kiri lalu klik pasangannya di kanan!';
+                area.appendChild(info);
+
+                const cols = document.createElement('div');
+                cols.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+                const leftCol = document.createElement('div');
+                leftCol.className = 'space-y-2.5';
+                const rightCol = document.createElement('div');
+                rightCol.className = 'space-y-2.5';
+
+                // Acak urutan kanan
+                const shuffledRight = q.pairs.map((p, idx) => ({ text: p.right, origIdx: idx }))
+                    .sort(() => Math.random() - 0.5);
+
+                const tryPair = (leftIdx, rightOrigIdx) => {
+                    if (this.answeredCorrectly) return;
+                    if (leftIdx === rightOrigIdx) {
+                        SoundFX.playCorrect();
+                        this.matchedPairs[leftIdx] = true;
+                        const lEl = leftCol.querySelector(`[data-left="${leftIdx}"]`);
+                        const rEl = rightCol.querySelector(`[data-right="${rightOrigIdx}"]`);
+                        lEl.classList.remove('selected');
+                        lEl.classList.add('matched');
+                        lEl.draggable = false;
+                        rEl.classList.add('matched');
+                        rEl.innerHTML = `<span>✅ ${q.pairs[leftIdx].left} ➔ <strong>${q.pairs[leftIdx].right}</strong></span>`;
+                        this.matchSelectedLeft = null;
+
+                        if (Object.keys(this.matchedPairs).length === q.pairs.length) {
+                            this.evaluate(true, q);
+                        }
+                    } else {
+                        SoundFX.playWrong();
+                        Store.recordWrong(this.level.topicName);
+                        const rEl = rightCol.querySelector(`[data-right="${rightOrigIdx}"]`);
+                        rEl.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+                        setTimeout(() => rEl.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50'), 500);
+                    }
+                };
+
+                q.pairs.forEach((p, idx) => {
+                    const lBtn = document.createElement('div');
+                    lBtn.dataset.left = idx;
+                    lBtn.draggable = true;
+                    lBtn.className = 'match-item p-3.5 rounded-2xl border-2 border-emerald-300 bg-white font-extrabold text-emerald-950 text-sm sm:text-base shadow-sm flex items-center justify-between';
+                    lBtn.innerHTML = `<span>🔹 ${p.left}</span><span class="text-xs text-slate-400">⋮⋮</span>`;
+
+                    lBtn.onclick = () => {
+                        if (this.matchedPairs[idx]) return;
+                        SoundFX.playClick();
+                        leftCol.querySelectorAll('.match-item').forEach(el => el.classList.remove('selected'));
+                        lBtn.classList.add('selected');
+                        this.matchSelectedLeft = idx;
+                    };
+
+                    lBtn.ondragstart = (ev) => {
+                        if (this.matchedPairs[idx]) { ev.preventDefault(); return; }
+                        ev.dataTransfer.setData('text/plain', String(idx));
+                        this.matchSelectedLeft = idx;
+                    };
+                    leftCol.appendChild(lBtn);
+                });
+
+                shuffledRight.forEach((item) => {
+                    const rBtn = document.createElement('div');
+                    rBtn.dataset.right = item.origIdx;
+                    rBtn.className = 'drop-zone match-item p-3.5 rounded-2xl border-2 border-dashed border-sky-400 bg-sky-50/70 font-bold text-slate-800 text-sm sm:text-base';
+                    rBtn.textContent = item.text;
+
+                    rBtn.onclick = () => {
+                        if (this.matchedPairs[item.origIdx]) return;
+                        if (this.matchSelectedLeft !== null) {
+                            tryPair(this.matchSelectedLeft, item.origIdx);
+                        }
+                    };
+
+                    rBtn.ondragover = (ev) => { ev.preventDefault(); rBtn.classList.add('drag-over'); };
+                    rBtn.ondragleave = () => rBtn.classList.remove('drag-over');
+                    rBtn.ondrop = (ev) => {
+                        ev.preventDefault();
+                        rBtn.classList.remove('drag-over');
+                        const leftIdx = parseInt(ev.dataTransfer.getData('text/plain'), 10);
+                        if (!isNaN(leftIdx) && !this.matchedPairs[item.origIdx]) {
+                            tryPair(leftIdx, item.origIdx);
+                        }
+                    };
+                    rightCol.appendChild(rBtn);
+                });
+
+                cols.appendChild(leftCol);
+                cols.appendChild(rightCol);
+                area.appendChild(cols);
+            },
+
+            /* --- Mekanik 5: Puzzle Susun Kata / Urutan Langkah --- */
+            renderPuzzle(q, area) {
+                this.puzzlePicked = [];
+                const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+
+                const answerBox = document.createElement('div');
+                answerBox.className = 'min-h-[68px] p-3.5 rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/60 flex flex-wrap gap-2 items-center';
+                answerBox.innerHTML = '<span class="text-xs text-slate-400 font-bold">Klik potongan kata di bawah untuk menyusun jawaban...</span>';
+
+                const poolBox = document.createElement('div');
+                poolBox.className = 'flex flex-wrap gap-2.5 pt-2';
+
+                const redraw = () => {
+                    answerBox.innerHTML = '';
+                    if (this.puzzlePicked.length === 0) {
+                        answerBox.innerHTML = '<span class="text-xs text-slate-400 font-bold">Klik potongan kata di bawah untuk menyusun jawaban...</span>';
+                    } else {
+                        this.puzzlePicked.forEach((wordObj, pos) => {
+                            const chip = document.createElement('button');
+                            chip.className = 'btn-3d btn-emerald px-3.5 py-2 rounded-xl font-bold text-sm';
+                            chip.textContent = wordObj.text;
+                            chip.onclick = () => {
+                                if (this.answeredCorrectly) return;
+                                SoundFX.playClick();
+                                this.puzzlePicked.splice(pos, 1);
+                                redraw();
+                            };
+                            answerBox.appendChild(chip);
+                        });
+                    }
+
+                    poolBox.innerHTML = '';
+                    shuffled.forEach((text, i) => {
+                        const used = this.puzzlePicked.some(p => p.idx === i);
+                        const chip = document.createElement('button');
+                        chip.disabled = used;
+                        chip.className = `btn-3d ${used ? 'opacity-30 bg-slate-200 border-slate-300 text-slate-400' : 'btn-white'} px-3.5 py-2 rounded-xl font-bold text-sm`;
+                        chip.textContent = text;
+                        chip.onclick = () => {
+                            if (this.answeredCorrectly || used) return;
+                            SoundFX.playClick();
+                            this.puzzlePicked.push({ text, idx: i });
+                            redraw();
+                        };
+                        poolBox.appendChild(chip);
+                    });
+                };
+
+                redraw();
+
+                const btnRow = document.createElement('div');
+                btnRow.className = 'flex gap-2.5 pt-2';
+
+                const resetBtn = document.createElement('button');
+                resetBtn.className = 'btn-3d btn-white px-4 py-3 rounded-2xl font-bold text-sm';
+                resetBtn.textContent = '🔄 Ulangi Susunan';
+                resetBtn.onclick = () => { if (!this.answeredCorrectly) { this.puzzlePicked = []; redraw(); } };
+
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'flex-1 btn-3d btn-emerald py-3 rounded-2xl font-display font-bold text-lg';
+                checkBtn.textContent = '✨ Cek Susunan Puzzle';
+                checkBtn.onclick = () => {
+                    if (this.answeredCorrectly) return;
+                    const userSentence = this.puzzlePicked.map(p => p.text).join('|');
+                    const correctSentence = q.words.join('|');
+                    this.evaluate(userSentence === correctSentence, q);
+                };
+
+                btnRow.appendChild(resetBtn);
+                btnRow.appendChild(checkBtn);
+                area.appendChild(answerBox);
+                area.appendChild(poolBox);
+                area.appendChild(btnRow);
+            },
+
+            /* --- Evaluasi Jawaban & Sistem Poin (20 Poin / Benar) --- */
+            evaluate(isCorrect, q) {
+                const fb = document.getElementById('q-feedback');
+                const icon = document.getElementById('q-feedback-icon');
+                const title = document.getElementById('q-feedback-title');
+                const text = document.getElementById('q-feedback-text');
+                const btnRetry = document.getElementById('btn-retry-q');
+                const btnNext = document.getElementById('btn-next-q');
+
+                fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+                if (isCorrect) {
+                    SoundFX.playCorrect();
+                    this.answeredCorrectly = true;
+                    this.score += 20;
+                    this.stars += 1;
+                    document.getElementById('lvl-score-display').textContent = this.score;
+
+                    fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                    icon.textContent = '🌟';
+                    title.textContent = 'Hebat! Jawabanmu Benar (+20 Poin)';
+                    text.textContent = q.explainRight;
+                    btnRetry.classList.add('hidden');
+                    btnNext.classList.remove('hidden');
+                } else {
+                    SoundFX.playWrong();
+                    Store.recordWrong(this.level.topicName);
+                    this.firstTryFailed = true;
+
+                    fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                    icon.textContent = '💡';
+                    title.textContent = 'Belum Tepat, Yuk Coba Lagi!';
+                    text.textContent = q.explainWrong;
+                    btnRetry.classList.remove('hidden');
+                    btnNext.classList.add('hidden');
+
+                    document.getElementById('challenge-card').classList.add('animate-shake');
+                    setTimeout(() => document.getElementById('challenge-card').classList.remove('animate-shake'), 450);
+                }
+            },
+
+            retryQuestion() {
+                SoundFX.playClick();
+                document.getElementById('q-feedback').classList.add('hidden');
+            },
+
+            nextQuestion() {
+                SoundFX.playClick();
+                if (this.qIndex + 1 < this.level.challenges.length) {
+                    this.qIndex++;
+                    this.renderQuestion();
+                } else {
+                    this.completeLevel();
+                }
+            },
+
+            completeLevel() {
+                SoundFX.playWin();
+                UI.confetti();
+
+                const p = Store.player;
+                p.levelScores[this.level.id] = Math.max(p.levelScores[this.level.id] || 0, this.score);
+                p.levelStars[this.level.id] = Math.max(p.levelStars[this.level.id] || 0, this.stars);
+                if (p.unlockedLevel <= this.level.id) {
+                    p.unlockedLevel = this.level.id + 1;
+                }
+                Store.savePlayerProgress();
+
+                document.getElementById('lvl-phase-challenge').classList.add('hidden');
+                document.getElementById('lvl-phase-complete').classList.remove('hidden');
+                document.getElementById('complete-msg').textContent = `Selamat ${p.name}! Kamu telah menuntaskan misi di ${this.level.title} dan membuka wilayah berikutnya!`;
+                document.getElementById('complete-score').textContent = this.score;
+                document.getElementById('complete-stars').innerHTML = '⭐'.repeat(this.stars);
+            }
+        };
+
+        /* =========================================================
+           8. MESIN FINAL BOSS – PENJAGA GERBANG ILMU (10 SOAL)
+           ========================================================= */
+        const BossEngine = {
+            index: 0,
+            correct: 0,
+            locked: false,
+
+            start() {
+                SoundFX.playClick();
+                this.index = 0;
+                this.correct = 0;
+                this.locked = false;
+                document.getElementById('boss-correct-count').textContent = '0';
+                document.getElementById('boss-question-box').classList.remove('hidden');
+                document.getElementById('boss-fail-box').classList.add('hidden');
+                App.showScreen('screen-boss');
+                this.render();
+            },
+
+            render() {
+                this.locked = false;
+                const q = BOSS_QUESTIONS[this.index];
+                document.getElementById('boss-q-num').textContent = this.index + 1;
+                document.getElementById('boss-progress').style.width = ((this.index + 1) / 10 * 100) + '%';
+                document.getElementById('boss-q-text').textContent = q.q;
+                document.getElementById('boss-feedback').classList.add('hidden');
+
+                const box = document.getElementById('boss-options');
+                box.innerHTML = '';
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'w-full text-left btn-3d btn-white p-4 rounded-2xl font-bold text-sm sm:text-base hover:bg-amber-50';
+                    btn.textContent = opt;
+                    btn.onclick = () => this.choose(i, q);
+                    box.appendChild(btn);
+                });
+            },
+
+            choose(idx, q) {
+                if (this.locked) return;
+                this.locked = true;
+                const isRight = idx === q.answer;
+                const fb = document.getElementById('boss-feedback');
+                fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+                if (isRight) {
+                    SoundFX.playCorrect();
+                    this.correct++;
+                    document.getElementById('boss-correct-count').textContent = this.correct;
+                    fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                    document.getElementById('boss-fb-icon').textContent = '✨';
+                    document.getElementById('boss-fb-title').textContent = 'Benar! Pertahanan Gerbang Melemah!';
+                } else {
+                    SoundFX.playWrong();
+                    Store.recordWrong(q.topic);
+                    fb.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                    document.getElementById('boss-fb-icon').textContent = '🛡️';
+                    document.getElementById('boss-fb-title').textContent = 'Belum Tepat!';
+                }
+                document.getElementById('boss-fb-desc').textContent = q.explain;
+            },
+
+            next() {
+                SoundFX.playClick();
+                if (this.index + 1 < BOSS_QUESTIONS.length) {
+                    this.index++;
+                    this.render();
+                } else {
+                    this.finish();
+                }
+            },
+
+            finish() {
+                const score = this.correct * 10;
+                const p = Store.player;
+                p.bossScore = Math.max(p.bossScore || 0, score);
+
+                if (this.correct >= 7) {
+                    p.bossPassed = true;
+                    Store.savePlayerProgress();
+                    UI.confetti();
+                    App.showResultScreen();
+                } else {
+                    Store.savePlayerProgress();
+                    document.getElementById('boss-question-box').classList.add('hidden');
+                    document.getElementById('boss-fail-box').classList.remove('hidden');
+                    document.getElementById('boss-fail-score').textContent = this.correct;
+                }
+            }
+        };
+
+        /* =========================================================
+           9. HALAMAN HASIL AKHIR & GENERATOR SERTIFIKAT DIGITAL
+           ========================================================= */
+        const ResultUI = {
+            render() {
+                const p = Store.player;
+                if (!p) return;
+
+                const pred = Store.getPredicate(p.finalScore);
+                document.getElementById('res-name').textContent = p.name;
+                document.getElementById('res-class-date').textContent = `Kelas ${p.kelas} • ${p.date}`;
+                document.getElementById('res-final-score').textContent = p.finalScore;
+                document.getElementById('res-total-stars').textContent = `⭐ ${p.totalStars}`;
+                document.getElementById('res-predicate').textContent = `🏅 ${pred}`;
+
+                // Rincian skor per level
+                const grid = document.getElementById('res-level-grid');
+                grid.innerHTML = '';
+                LEVELS.forEach(lvl => {
+                    const sc = p.levelScores[lvl.id] || 0;
+                    grid.innerHTML += `
+                        <div class="bg-slate-50 border-2 border-emerald-100 rounded-2xl p-3 text-center">
+                            <div class="text-xl">${lvl.icon}</div>
+                            <div class="text-[11px] font-extrabold text-emerald-700">Level ${lvl.id}</div>
+                            <div class="font-display text-2xl font-bold text-slate-900">${sc}</div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML += `
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
+                        <div class="text-xl">⛩️</div>
+                        <div class="text-[11px] font-extrabold text-amber-800">Final Boss</div>
+                        <div class="font-display text-2xl font-bold text-amber-700">${p.bossScore || 0}</div>
+                    </div>
+                `;
+
+                // Materi dikuasai vs perlu dipelajari kembali
+                const masteredEl = document.getElementById('res-mastered');
+                const reviewEl = document.getElementById('res-review');
+                masteredEl.innerHTML = '';
+                reviewEl.innerHTML = '';
+
+                let masteredCount = 0;
+                let reviewCount = 0;
+                LEVELS.forEach(lvl => {
+                    const sc = p.levelScores[lvl.id] || 0;
+                    const wrongs = (p.wrongByTopic && p.wrongByTopic[lvl.topicName]) || 0;
+                    if (sc >= 80 && wrongs <= 1) {
+                        masteredEl.innerHTML += `<li>${lvl.topicName}</li>`;
+                        masteredCount++;
+                    } else {
+                        reviewEl.innerHTML += `<li>${lvl.topicName} (Yuk ulangi lagi agar semakin mantap!)</li>`;
+                        reviewCount++;
+                    }
+                });
+                if (masteredCount === 0) masteredEl.innerHTML = '<li>Terus berlatih di setiap wilayah ya!</li>';
+                if (reviewCount === 0) reviewEl.innerHTML = '<li>MasyaAllah! Semua materi sudah dikuasai dengan sangat baik!</li>';
+
+                CertificateEngine.draw(p, pred);
+            }
+        };
+
+        const CertificateEngine = {
+            draw(player, predicate) {
+                const canvas = document.getElementById('certificate-canvas');
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width, H = canvas.height;
+
+                // Latar belakang krem emas & bingkai emerald
+                const bg = ctx.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#ecfdf5');
+                bg.addColorStop(0.5, '#ffffff');
+                bg.addColorStop(1, '#fefce8');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+
+                // Bingkai luar Emerald
+                ctx.strokeStyle = '#047857';
+                ctx.lineWidth = 22;
+                ctx.strokeRect(24, 24, W - 48, H - 48);
+
+                // Bingkai dalam Emas
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 6;
+                ctx.strokeRect(48, 48, W - 96, H - 96);
+
+                // Ornamen sudut bintang
+                ctx.fillStyle = '#f59e0b';
+                ctx.font = 'bold 34px sans-serif';
+                ctx.textAlign = 'center';
+                [[80, 92], [W - 80, 92], [80, H - 68], [W - 80, H - 68]].forEach(([x, y]) => ctx.fillText('★', x, y));
+
+                // Header Sertifikat
+                ctx.fillStyle = '#047857';
+                ctx.font = 'bold 50px Fredoka, sans-serif';
+                ctx.fillText('SERTIFIKAT PENGHARGAAN', W / 2, 155);
+
+                ctx.fillStyle = '#0284c7';
+                ctx.font = 'bold 26px Nunito, sans-serif';
+                ctx.fillText('PENJELAJAH KERAJAAN TELADAN RASUL • PAI KELAS 4 SD', W / 2, 205);
+
+                // Garis pemisah emas
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(260, 230);
+                ctx.lineTo(W - 260, 230);
+                ctx.stroke();
+
+                // Diberikan kepada
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 24px Nunito, sans-serif';
+                ctx.fillText('Diberikan dengan bangga kepada:', W / 2, 290);
+
+                // Nama Siswa
+                ctx.fillStyle = '#065f46';
+                ctx.font = 'bold 62px Fredoka, sans-serif';
+                ctx.fillText(player.name, W / 2, 375);
+
+                ctx.fillStyle = '#0369a1';
+                ctx.font = 'bold 26px Nunito, sans-serif';
+                ctx.fillText(`Siswa Kelas ${player.kelas}`, W / 2, 422);
+
+                // Deskripsi pencapaian
+                ctx.fillStyle = '#334155';
+                ctx.font = '600 23px Nunito, sans-serif';
+                ctx.fillText('Telah berhasil menyelesaikan Misi Mengenal Sifat Wajib, Mustahil, dan Jaiz bagi Rasul', W / 2, 485);
+
+                // Kotak Predikat & Nilai
+                ctx.fillStyle = '#fef3c7';
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(260, 515, W - 520, 96, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#b45309';
+                ctx.font = 'bold 30px Fredoka, sans-serif';
+                ctx.fillText(`Predikat: ${predicate}`, W / 2, 558);
+
+                ctx.fillStyle = '#047857';
+                ctx.font = 'bold 24px Nunito, sans-serif';
+                ctx.fillText(`Nilai Akhir: ${player.finalScore}  •  Total Bintang: ${player.totalStars} ★`, W / 2, 595);
+
+                // Tanggal & Tanda Tangan
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 20px Nunito, sans-serif';
+                ctx.fillText(`Tanggal: ${player.date}`, 300, 700);
+                ctx.fillText('Guru Pendidikan Agama Islam', W - 300, 675);
+                ctx.fillStyle = '#047857';
+                ctx.font = 'bold 22px Fredoka, sans-serif';
+                ctx.fillText('Kerajaan Teladan Rasul', W - 300, 715);
+            },
+
+            download() {
+                SoundFX.playClick();
+                const canvas = document.getElementById('certificate-canvas');
+                const link = document.createElement('a');
+                const safeName = (Store.player?.name || 'Siswa').replace(/\s+/g, '_');
+                link.download = `Sertifikat_Kerajaan_Teladan_Rasul_${safeName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+        };
+
+        /* =========================================================
+           10. DASHBOARD GURU (LOGIN, ANALITIK, EKSPOR EXCEL)
+           ========================================================= */
+        const TeacherUI = {
+            lastScreen: 'screen-welcome',
+
+            openLogin() {
+                SoundFX.playClick();
+                this.lastScreen = App.currentScreen;
+                document.getElementById('teacher-pass-input').value = '';
+                document.getElementById('teacher-login-err').classList.add('hidden');
+                document.getElementById('modal-teacher-login').classList.remove('hidden');
+                setTimeout(() => document.getElementById('teacher-pass-input').focus(), 100);
+            },
+
+            closeLogin() {
+                document.getElementById('modal-teacher-login').classList.add('hidden');
+            },
+
+            verifyLogin() {
+                const pass = document.getElementById('teacher-pass-input').value.trim();
+                if (pass === 'guru123' || pass === 'admin') {
+                    SoundFX.playCorrect();
+                    this.closeLogin();
+                    this.render();
+                    App.showScreen('screen-teacher');
+                } else {
+                    SoundFX.playWrong();
+                    document.getElementById('teacher-login-err').classList.remove('hidden');
+                }
+            },
+
+            close() {
+                SoundFX.playClick();
+                App.showScreen(this.lastScreen === 'screen-teacher' ? 'screen-welcome' : this.lastScreen);
+            },
+
+            render() {
+                const filter = document.getElementById('td-filter-class').value;
+                const all = Store.getRecords();
+                const list = filter === 'ALL' ? all : all.filter(r => r.kelas === filter);
+
+                const total = list.length;
+                const avg = total ? Math.round(list.reduce((s, r) => s + (r.finalScore || 0), 0) / total) : 0;
+                const passed = list.filter(r => (r.finalScore || 0) >= 70).length;
+                const passRate = total ? Math.round((passed / total) * 100) : 0;
+
+                // Hitung materi paling banyak dijawab salah
+                const wrongTotals = {};
+                list.forEach(r => {
+                    if (r.wrongByTopic) {
+                        Object.entries(r.wrongByTopic).forEach(([k, v]) => {
+                            wrongTotals[k] = (wrongTotals[k] || 0) + v;
+                        });
+                    }
+                });
+                const sortedWrong = Object.entries(wrongTotals).sort((a, b) => b[1] - a[1]);
+                const hardest = sortedWrong.length ? `${sortedWrong[0][0]} (${sortedWrong[0][1]}x salah)` : 'Belum ada data salah';
+
+                document.getElementById('td-total-students').textContent = total;
+                document.getElementById('td-avg-score').textContent = avg;
+                document.getElementById('td-pass-rate').textContent = passRate + '%';
+                document.getElementById('td-hardest-topic').textContent = hardest;
+
+                const tbody = document.getElementById('td-table-body');
+                tbody.innerHTML = '';
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-slate-500 font-bold">Belum ada data siswa pada kelas ini.</td></tr>';
+                    return;
+                }
+
+                list.forEach((r, idx) => {
+                    const pred = Store.getPredicate(r.finalScore || 0);
+                    const badge = (r.finalScore || 0) >= 70 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800';
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-sky-50/50">
+                            <td class="p-3 font-bold text-slate-500">${idx + 1}</td>
+                            <td class="p-3 font-extrabold text-slate-900">${r.name}</td>
+                            <td class="p-3 font-bold"><span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg">${r.kelas}</span></td>
+                            <td class="p-3 text-center font-bold">${r.levelScores?.[1] ?? '-'}</td>
+                            <td class="p-3 text-center font-bold">${r.levelScores?.[2] ?? '-'}</td>
+                            <td class="p-3 text-center font-bold">${r.levelScores?.[3] ?? '-'}</td>
+                            <td class="p-3 text-center font-bold">${r.levelScores?.[4] ?? '-'}</td>
+                            <td class="p-3 text-center font-bold">${r.levelScores?.[5] ?? '-'}</td>
+                            <td class="p-3 text-center font-bold">${r.bossScore ?? '-'}</td>
+                            <td class="p-3 text-center"><span class="${badge} px-2.5 py-1 rounded-full font-extrabold">${r.finalScore || 0}</span></td>
+                            <td class="p-3 font-semibold text-xs text-slate-700">${pred}</td>
+                        </tr>
+                    `;
+                });
+            },
+
+            confirmClearData() {
+                UI.confirm('Reset Semua Data Siswa?', 'Seluruh data rekap nilai siswa di browser ini akan dihapus.', '🗑️', () => {
+                    localStorage.setItem(STORAGE_RECORDS, '[]');
+                    this.render();
+                });
+            },
+
+            /* Ekspor ke format Excel (.xls berbasis tabel HTML agar rapi langsung terbuka di Microsoft Excel) */
+            exportExcel() {
+                SoundFX.playClick();
+                const list = Store.getRecords();
+                let html = `
+                    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                    <head><meta charset="UTF-8"></head><body>
+                    <h3>Rekap Nilai Game Edukasi PAI Kelas 4 SD - Kerajaan Teladan Rasul</h3>
+                    <table border="1">
+                        <tr style="background:#047857;color:#ffffff;font-weight:bold;">
+                            <th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Tanggal</th>
+                            <th>L1 (Siddiq)</th><th>L2 (Amanah)</th><th>L3 (Tablig)</th><th>L4 (Fatanah)</th><th>L5 (Mustahil & Jaiz)</th>
+                            <th>Final Boss</th><th>Nilai Akhir</th><th>Total Bintang</th><th>Predikat</th>
+                        </tr>
+                `;
+                list.forEach((r, i) => {
+                    html += `<tr>
+                        <td>${i + 1}</td><td>${r.name}</td><td>${r.kelas}</td><td>${r.date || '-'}</td>
+                        <td>${r.levelScores?.[1] ?? 0}</td><td>${r.levelScores?.[2] ?? 0}</td><td>${r.levelScores?.[3] ?? 0}</td>
+                        <td>${r.levelScores?.[4] ?? 0}</td><td>${r.levelScores?.[5] ?? 0}</td><td>${r.bossScore ?? 0}</td>
+                        <td>${r.finalScore || 0}</td><td>${r.totalStars || 0}</td><td>${Store.getPredicate(r.finalScore || 0)}</td>
+                    </tr>`;
+                });
+                html += '</table></body></html>';
+
+                const blob = new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Rekap_Nilai_PAI_Kerajaan_Teladan_Rasul.xls`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        };
+
+        // Inisialisasi aplikasi saat halaman selesai dimuat
+        window.onload = function () {
+            App.init();
+        };
+    </script>
+</body>
+</html>
